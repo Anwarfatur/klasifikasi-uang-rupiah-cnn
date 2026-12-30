@@ -52,30 +52,29 @@ MODEL_META = {
 }
 
 PALETTE = {
-    "canvas": "#F4F6F5",
+    "canvas": "#F7F8F7",
     "surface": "#FFFFFF",
-    "secondary": "#ECF0EE",
-    "ink": "#111827",
-    "muted": "#4B5563",
-    "border": "#E2E8E5",
-    "border_strong": "#526071",
-    "emerald": "#0F5132",
-    "emerald_tint": "#E8F5EE",
-    "crimson": "#B42318",
-    "crimson_tint": "#FEF2F2",
-    "brass": "#8C5A00",
+    "sidebar": "#EEF2F0",
+    "ink": "#0F172A",
+    "muted": "#475569",
+    "border": "#DCE2DF",
+    "border_strong": "#5B6B7E",
+    "emerald": "#0B4F3A",
+    "emerald_dark": "#083B2B",
+    "emerald_tint": "#ECF6F1",
+    "crimson": "#9F1D22",
+    "crimson_tint": "#FDF2F2",
+    "brass": "#7C5308",
+    "brass_tint": "#FDF8EC",
 }
 
 SVG_ICONS = {
-    "model": '<span class="ui-icon icon-model" aria-hidden="true"></span>',
-    "calibration": '<span class="ui-icon icon-calibration" aria-hidden="true"></span>',
-    "guide": '<span class="ui-icon icon-guide" aria-hidden="true"></span>',
-    "asli": '<span class="ui-icon-lg icon-asli" aria-hidden="true"></span>',
-    "palsu": '<span class="ui-icon-lg icon-palsu" aria-hidden="true"></span>',
+    "asli": '<span class="verdict-svg icon-asli" aria-hidden="true"></span>',
+    "palsu": '<span class="verdict-svg icon-palsu" aria-hidden="true"></span>',
 }
 
 st.set_page_config(
-    page_title="Laboratorium Verifikasi Keaslian Uang Rupiah (CNN)",
+    page_title="Verifikasi Keaslian Uang Rupiah (CNN)",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -85,538 +84,510 @@ def inject_styles() -> None:
     st.html(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Code+Pro:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
         :root {
-            --bg-canvas: #F4F6F5;
+            --bg-canvas: #F7F8F7;
             --bg-surface: #FFFFFF;
-            --bg-secondary: #ECF0EE;
-            --bg-tint: #F7F9F8;
-            --ink-primary: #111827;
-            --ink-secondary: #4B5563;
-            --border-subtle: #E2E8E5;
-            --border-strong: #526071;
-            --emerald: #0F5132;
-            --emerald-dark: #0B3D26;
-            --emerald-tint: #E8F5EE;
-            --crimson: #B42318;
-            --crimson-tint: #FEF2F2;
-            --brass: #8C5A00;
-            --brass-tint: #FEF9EC;
-            --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-            --font-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
-            --font-mono: "Source Code Pro", Consolas, monospace;
+            --bg-sidebar: #EEF2F0;
+            --bg-subtle: #F2F5F3;
+            --ink: #0F172A;
+            --muted: #475569;
+            --border: #DCE2DF;
+            --border-strong: #5B6B7E;
+            --emerald: #0B4F3A;
+            --emerald-dark: #083B2B;
+            --emerald-tint: #ECF6F1;
+            --crimson: #9F1D22;
+            --crimson-tint: #FDF2F2;
+            --brass: #7C5308;
+            --brass-tint: #FDF8EC;
+            --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+            --font-mono: "IBM Plex Mono", Consolas, monospace;
         }
 
         html, body, .stApp {
             font-family: var(--font-sans);
-            font-size: 16px;
-            color: var(--ink-primary);
+            color: var(--ink);
+            background-color: var(--bg-canvas);
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
         }
 
-        .stApp,
         header[data-testid="stHeader"] {
             background-color: var(--bg-canvas);
+            border-bottom: 1px solid transparent;
         }
 
         .block-container {
-            padding-top: 3.6rem;
-            padding-bottom: 4rem;
-            max-width: 1220px;
+            padding-top: 2.2rem;
+            padding-bottom: 3.5rem;
+            max-width: 1160px;
         }
 
-        /* Enlarge Streamlit native widget labels and captions for comfortable readability */
+        /* Widget typography harmony */
         .stApp label,
         .stApp [data-testid="stWidgetLabel"] p {
-            font-size: 0.94rem !important;
+            font-family: var(--font-sans) !important;
+            font-size: 0.88rem !important;
             font-weight: 600 !important;
-            color: var(--ink-primary) !important;
+            color: var(--ink) !important;
         }
 
         .stApp [data-testid="stCaptionContainer"] p {
-            font-size: 0.88rem !important;
+            font-size: 0.84rem !important;
             line-height: 1.55 !important;
-            color: var(--ink-secondary) !important;
+            color: var(--muted) !important;
+        }
+
+        .stRadio div[role="radiogroup"] {
+            gap: 0.75rem 1.4rem;
         }
 
         .stRadio div[role="radiogroup"] label p {
-            font-size: 0.95rem !important;
+            font-size: 0.9rem !important;
             font-weight: 500 !important;
+            color: var(--ink) !important;
         }
 
-        /* Crisp CSS data-URI SVG icons (immune to DOMPurify SVG stripping) */
-        .ui-icon {
-            display: inline-block;
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: contain;
-        }
-
-        .ui-icon-lg {
-            display: inline-block;
-            width: 28px;
-            height: 28px;
-            flex-shrink: 0;
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: contain;
-        }
-
-        .icon-model {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5132' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 2 7 12 12 22 7 12 2'/%3E%3Cpolyline points='2 17 12 22 22 17'/%3E%3Cpolyline points='2 12 12 17 22 12'/%3E%3C/svg%3E");
-        }
-
-        .icon-calibration {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5132' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='21' x2='4' y2='14'/%3E%3Cline x1='4' y1='10' x2='4' y2='3'/%3E%3Cline x1='12' y1='21' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12' y2='3'/%3E%3Cline x1='20' y1='21' x2='20' y2='16'/%3E%3Cline x1='20' y1='12' x2='20' y2='3'/%3E%3Cline x1='1' y1='14' x2='7' y2='14'/%3E%3Cline x1='9' y1='8' x2='15' y2='8'/%3E%3Cline x1='17' y1='16' x2='23' y2='16'/%3E%3C/svg%3E");
-        }
-
-        .icon-guide {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5132' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E");
-        }
-
-        .icon-asli {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5132' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpolyline points='9 12 11 14 15 10'/%3E%3C/svg%3E");
-        }
-
-        .icon-palsu {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B42318' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E");
-        }
-
-        /* Sidebar: clean, structured, breathable console */
+        /* Sidebar: calm institutional console */
         section[data-testid="stSidebar"] {
-            background-color: var(--bg-secondary);
-            border-right: 1px solid var(--border-subtle);
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
         }
 
         section[data-testid="stSidebar"] .block-container {
-            padding-top: 1.5rem;
-            padding-left: 1.25rem;
-            padding-right: 1.25rem;
+            padding-top: 1.4rem;
+            padding-left: 1.15rem;
+            padding-right: 1.15rem;
             padding-bottom: 2rem;
         }
 
-        .sidebar-brand {
-            padding-bottom: 1.15rem;
-            margin-bottom: 0.5rem;
-            border-bottom: 1px solid var(--border-subtle);
+        .sb-head {
+            padding-bottom: 1rem;
+            margin-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border);
         }
 
-        .sidebar-brand-accent {
-            width: 36px;
-            height: 4px;
-            border-radius: 2px;
-            background-color: var(--emerald);
-            margin-bottom: 0.7rem;
-        }
-
-        .sidebar-brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.32rem;
+        .sb-title {
+            font-size: 1.08rem;
             font-weight: 700;
             letter-spacing: -0.015em;
-            color: var(--ink-primary);
-            line-height: 1.25;
+            color: var(--ink);
             margin: 0;
         }
 
-        .sidebar-brand-sub {
-            font-size: 0.9rem;
-            color: var(--ink-secondary);
-            margin-top: 0.35rem;
-            line-height: 1.55;
+        .sb-sub {
+            font-size: 0.84rem;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 0.3rem 0 0 0;
         }
 
-        .sidebar-section-head {
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-size: 0.92rem;
+        .sb-group-label {
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--emerald);
-            margin: 1.55rem 0 0.7rem 0;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-subtle);
+            margin: 1.35rem 0 0.5rem 0;
+            padding-top: 0.95rem;
+            border-top: 1px solid var(--border);
         }
 
-        .sidebar-section-head.first {
-            margin-top: 0.75rem;
+        .sb-group-label.first {
+            margin-top: 0;
             padding-top: 0;
             border-top: none;
         }
 
-        .sidebar-kpi-strip {
+        .sb-metrics {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.55rem;
-            margin: 0.65rem 0 0.75rem 0;
+            gap: 0.5rem;
+            margin: 0.65rem 0 0.7rem 0;
         }
 
-        .sidebar-kpi-box {
+        .sb-metric-cell {
             background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 0.6rem 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.55rem 0.68rem;
         }
 
-        .sidebar-kpi-label {
-            font-size: 0.78rem;
-            color: var(--ink-secondary);
-            margin-bottom: 0.15rem;
+        .sb-metric-k {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 0.12rem;
         }
 
-        .sidebar-kpi-val {
+        .sb-metric-v {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 600;
             color: var(--emerald);
         }
 
-        .sidebar-detail-list {
+        .sb-spec-list {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
-            font-size: 0.88rem;
+            gap: 0.38rem;
+            font-size: 0.84rem;
         }
 
-        .sidebar-detail-row {
+        .sb-spec-row {
             display: flex;
             justify-content: space-between;
             gap: 0.5rem;
-            padding: 0.2rem 0;
+            padding: 0.18rem 0;
+            border-bottom: 1px solid var(--border);
         }
 
-        .sidebar-detail-k {
-            color: var(--ink-secondary);
+        .sb-spec-row:last-child {
+            border-bottom: none;
         }
 
-        .sidebar-detail-v {
+        .sb-spec-k {
+            color: var(--muted);
+        }
+
+        .sb-spec-v {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
             font-weight: 600;
-            color: var(--ink-primary);
+            color: var(--ink);
             text-align: right;
         }
 
-        .sidebar-guide-copy {
-            font-size: 0.9rem;
-            color: var(--ink-secondary);
-            line-height: 1.62;
+        .sb-guide {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.6;
             margin: 0;
         }
 
-        /* Clean, streamlined laboratory masthead */
-        .masthead {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-top: 4px solid var(--emerald);
-            border-radius: 14px;
-            padding: 1.5rem 1.85rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
+        /* Editorial institutional header (no heavy box) */
+        .app-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem 2rem;
+            padding-bottom: 1.1rem;
+            margin-bottom: 1.15rem;
+            border-bottom: 1px solid var(--border);
         }
 
-        .masthead-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
-            gap: 1.5rem;
-            align-items: center;
+        .app-header-main {
+            flex: 1 1 420px;
+            min-width: 0;
         }
 
-        .masthead-title {
-            font-family: var(--font-serif);
-            font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+        .app-title {
+            font-size: clamp(1.45rem, 2.2vw, 1.85rem);
             font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--ink-primary);
-            line-height: 1.18;
-            margin: 0 0 0.45rem 0;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            line-height: 1.2;
+            margin: 0 0 0.3rem 0;
         }
 
-        .masthead-desc {
-            font-size: 0.98rem;
-            color: var(--ink-secondary);
-            line-height: 1.6;
-            margin: 0 0 0.75rem 0;
+        .app-subtitle {
+            font-size: 0.94rem;
+            color: var(--muted);
+            line-height: 1.55;
+            margin: 0;
             max-width: 64ch;
         }
 
-        .masthead-meta-line {
+        .header-ledger {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem 1.25rem;
-            font-size: 0.88rem;
-            color: var(--ink-secondary);
+            align-items: center;
+            gap: 0.65rem 0;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.55rem 0.2rem;
         }
 
-        .masthead-fact-num {
+        .ledger-item {
+            padding: 0.1rem 0.9rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .ledger-item:last-child {
+            border-right: none;
+        }
+
+        .ledger-k {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 0.08rem;
+        }
+
+        .ledger-v {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .mono {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
+        }
+
+        /* Minimal underlined navigation tabs */
+        .stTabs [data-baseweb="tab-list"],
+        .stTabs [role="tablist"] {
+            gap: 0.25rem;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border);
+            padding: 0;
+            margin-bottom: 1.35rem;
+            overflow-x: auto;
+        }
+
+        .stTabs [data-baseweb="tab"],
+        .stTabs [role="tab"] {
+            min-height: 44px;
+            border-radius: 0;
+            padding: 0.6rem 1.05rem;
+            font-family: var(--font-sans);
             font-weight: 600;
-            color: var(--ink-primary);
+            font-size: 0.91rem;
+            color: var(--muted);
+            background-color: transparent;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 140ms ease, border-color 140ms ease;
         }
 
-        .engine-status-pill {
-            background-color: var(--bg-tint);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 0.95rem 1.15rem;
+        .stTabs [data-baseweb="tab"]:hover,
+        .stTabs [role="tab"]:hover {
+            color: var(--ink);
+            background-color: transparent;
         }
 
-        .engine-status-top {
+        .stTabs [aria-selected="true"] {
+            background-color: transparent !important;
+            color: var(--emerald) !important;
+            border-bottom: 2.5px solid var(--emerald) !important;
+        }
+
+        .stTabs [data-baseweb="tab-highlight"] {
+            display: none !important;
+        }
+
+        /* Clean section divider headings */
+        .sec-head {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
+            align-items: baseline;
             gap: 0.5rem;
-            margin-bottom: 0.35rem;
+            margin: 1.85rem 0 0.95rem 0;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border);
         }
 
-        .engine-status-label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--ink-secondary);
+        .sec-head.first {
+            margin-top: 0.2rem;
         }
 
-        .engine-status-name {
-            font-family: var(--font-serif);
-            font-size: 1.12rem;
-            font-weight: 600;
-            color: var(--ink-primary);
-            margin-bottom: 0.4rem;
+        .sec-title {
+            font-size: clamp(1.06rem, 1.45vw, 1.2rem);
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+            margin: 0;
         }
 
-        .engine-status-sub {
-            font-size: 0.86rem;
-            color: var(--ink-secondary);
+        .sec-note {
+            font-size: 0.84rem;
+            color: var(--muted);
         }
 
-        /* Functional status badges */
-        .tag-functional {
+        /* Functional status labels */
+        .status-chip {
             display: inline-flex;
             align-items: center;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            padding: 0.2rem 0.6rem;
-            border-radius: 6px;
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
             border: 1px solid;
             line-height: 1.35;
         }
 
-        .tag-emerald {
+        .chip-emerald {
             background-color: var(--emerald-tint);
             color: var(--emerald);
             border-color: var(--emerald);
         }
 
-        .tag-crimson {
+        .chip-crimson {
             background-color: var(--crimson-tint);
             color: var(--crimson);
             border-color: var(--crimson);
         }
 
-        .tag-brass {
+        .chip-brass {
             background-color: var(--brass-tint);
             color: var(--brass);
             border-color: var(--brass);
         }
 
-        /* Clean, breathable section headers */
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            gap: 0.7rem;
-            margin: 2.1rem 0 1.15rem 0;
-            padding-bottom: 0.55rem;
-            border-bottom: 1px solid var(--border-subtle);
+        /* Primary focal point: Verdict Banner */
+        .verdict-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-left-width: 4px;
+            border-radius: 8px;
+            padding: 1.45rem 1.65rem;
+            margin: 1rem 0 1.45rem 0;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
         }
 
-        .section-head.compact-top {
-            margin-top: 1.1rem;
+        .verdict-panel.is-asli {
+            border-left-color: var(--emerald);
         }
 
-        .section-num {
-            font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--emerald);
+        .verdict-panel.is-palsu {
+            border-left-color: var(--crimson);
         }
 
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: clamp(1.3rem, 1.8vw, 1.55rem);
-            font-weight: 700;
-            letter-spacing: -0.015em;
-            color: var(--ink-primary);
-            margin: 0;
-        }
-
-        .sub-step-label {
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--emerald);
-            margin: 1rem 0 0.35rem 0;
-        }
-
-        .sub-step-label.first {
-            margin-top: 0;
-        }
-
-        /* HERO FOCAL POINT: Forensic Verdict Panel */
-        .verdict-card {
-            border-radius: 16px;
-            padding: 1.85rem 2rem;
-            border: 2px solid;
-            margin: 0.75rem 0 1.75rem 0;
-            box-shadow: 0 4px 20px rgba(17, 24, 39, 0.06);
-        }
-
-        .verdict-asli {
-            background-color: var(--emerald-tint);
-            border-color: var(--emerald);
-        }
-
-        .verdict-palsu {
-            background-color: var(--crimson-tint);
-            border-color: var(--crimson);
-        }
-
-        .verdict-top {
+        .verdict-header {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 1.25rem;
-            margin-bottom: 1.35rem;
+            gap: 1rem 1.5rem;
+            margin-bottom: 1.15rem;
         }
 
-        .verdict-status-row {
+        .verdict-id {
             display: flex;
             align-items: center;
             gap: 0.85rem;
+            min-width: 0;
         }
 
-        .verdict-icon-wrap {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
+        .verdict-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            background-color: var(--bg-surface);
-            border: 1.5px solid;
         }
 
-        .verdict-asli .verdict-icon-wrap {
-            color: var(--emerald);
-            border-color: var(--emerald);
+        .is-asli .verdict-icon-box {
+            background-color: var(--emerald-tint);
         }
 
-        .verdict-palsu .verdict-icon-wrap {
-            color: var(--crimson);
-            border-color: var(--crimson);
+        .is-palsu .verdict-icon-box {
+            background-color: var(--crimson-tint);
+        }
+
+        .verdict-svg {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+
+        .icon-asli {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4F3A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpolyline points='9 12 11 14 15 10'/%3E%3C/svg%3E");
+        }
+
+        .icon-palsu {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239F1D22' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E");
         }
 
         .verdict-kicker {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            color: var(--ink-secondary);
-            margin-bottom: 0.15rem;
+            color: var(--muted);
+            margin-bottom: 0.12rem;
         }
 
         .verdict-headline {
-            font-family: var(--font-serif);
-            font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+            font-size: clamp(1.4rem, 2.3vw, 1.85rem);
             font-weight: 700;
             letter-spacing: -0.02em;
-            line-height: 1.12;
+            line-height: 1.15;
             margin: 0;
         }
 
-        .verdict-asli .verdict-headline {
+        .is-asli .verdict-headline {
             color: var(--emerald);
         }
 
-        .verdict-palsu .verdict-headline {
+        .is-palsu .verdict-headline {
             color: var(--crimson);
         }
 
-        .verdict-score-block {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 0.85rem 1.35rem;
+        .verdict-confidence {
             text-align: right;
-            min-width: 195px;
         }
 
-        .verdict-score-label {
-            font-size: 0.84rem;
+        .verdict-conf-label {
+            font-size: 0.78rem;
             font-weight: 600;
-            color: var(--ink-secondary);
-            margin-bottom: 0.15rem;
+            color: var(--muted);
+            margin-bottom: 0.1rem;
         }
 
-        .verdict-score-num {
+        .verdict-conf-num {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
-            font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+            font-size: clamp(1.75rem, 2.8vw, 2.3rem);
             font-weight: 600;
             line-height: 1.05;
-            color: var(--ink-primary);
         }
 
-        .verdict-asli .verdict-score-num {
+        .is-asli .verdict-conf-num {
             color: var(--emerald);
         }
 
-        .verdict-palsu .verdict-score-num {
+        .is-palsu .verdict-conf-num {
             color: var(--crimson);
         }
 
-        /* Clean, spacious probability bar */
-        .prob-bar-wrap {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 1rem 1.15rem;
-        }
-
-        .prob-bar-labels {
+        .prob-strip-labels {
             display: flex;
             justify-content: space-between;
             gap: 0.75rem;
-            font-size: 0.96rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.45rem;
         }
 
-        .prob-bar-track {
+        .prob-track {
             position: relative;
-            height: 16px;
-            border-radius: 8px;
-            background-color: var(--bg-secondary);
+            height: 12px;
+            border-radius: 6px;
+            background-color: var(--bg-subtle);
             display: flex;
             overflow: hidden;
         }
 
-        .prob-seg-asli {
+        .prob-fill-asli {
             background-color: var(--emerald);
             height: 100%;
         }
 
-        .prob-seg-palsu {
+        .prob-fill-palsu {
             background-color: var(--crimson);
             height: 100%;
         }
 
-        .prob-threshold-marker {
+        .prob-tick {
             position: absolute;
             top: 0;
             bottom: 0;
@@ -625,322 +596,257 @@ def inject_styles() -> None:
             box-shadow: 0 0 0 1.5px var(--bg-surface);
         }
 
-        .verdict-support-meta {
+        .verdict-meta-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem 1.5rem;
-            font-size: 0.86rem;
-            color: var(--ink-secondary);
-            margin-top: 1rem;
-            padding-top: 0.85rem;
-            border-top: 1px solid rgba(17, 24, 39, 0.08);
+            gap: 0.4rem 1.4rem;
+            font-size: 0.83rem;
+            color: var(--muted);
+            margin-top: 0.95rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
         }
 
-        .mono-val {
-            font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
+        .verdict-meta-row strong {
+            color: var(--ink);
             font-weight: 600;
-            color: var(--ink-primary);
         }
 
-        /* Minimalist cards & dossier */
-        .surface-panel {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 1.35rem 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .surface-panel-accent {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-top: 3px solid var(--emerald);
-            border-radius: 12px;
-            padding: 1.35rem 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .surface-panel code,
-        .surface-panel-accent code {
-            font-family: var(--font-mono);
-            font-size: 0.88em;
-            background-color: var(--bg-tint);
-            color: var(--emerald);
-            padding: 0.12rem 0.4rem;
-            border-radius: 5px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .panel-title {
-            font-family: var(--font-serif);
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--ink-primary);
-            margin: 0 0 0.5rem 0;
-        }
-
-        .panel-copy {
-            font-size: 0.97rem;
-            color: var(--ink-secondary);
-            line-height: 1.68;
-            margin: 0;
-        }
-
-        /* Simplified specimen dossier */
-        .dossier-header-row {
+        /* Integrated image frame label */
+        .frame-label {
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
             gap: 0.5rem;
-            margin-bottom: 0.35rem;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink);
         }
 
-        .dossier-source {
-            font-size: 0.92rem;
-            color: var(--ink-secondary);
-            margin: 0 0 0.9rem 0;
+        .frame-tag {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* Compact telemetry strip below specimen */
+        .telemetry-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin: 0.85rem 0 1.1rem 0;
+            overflow: hidden;
+        }
+
+        .telemetry-cell {
+            padding: 0.7rem 0.95rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .telemetry-cell:last-child {
+            border-right: none;
+        }
+
+        .telemetry-k {
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-bottom: 0.15rem;
+        }
+
+        .telemetry-v {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
             word-break: break-word;
         }
 
-        .meta-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-            gap: 0.75rem;
-            padding-top: 0.85rem;
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .meta-item {
-            padding: 0.25rem 0;
-        }
-
-        .meta-item-k {
-            font-size: 0.82rem;
-            color: var(--ink-secondary);
-        }
-
-        .meta-item-v {
-            font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 0.96rem;
-            font-weight: 600;
-            color: var(--ink-primary);
-            margin-top: 0.15rem;
-        }
-
-        /* Visual Inspection comparison headers */
-        .compare-card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.65rem;
+        /* Clean editorial panels (Tab 2, 3, 4) */
+        .panel-flat {
             background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            margin-bottom: 0.55rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem 1.4rem;
+            margin-bottom: 1rem;
         }
 
-        .compare-card-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--ink-primary);
-        }
-
-        .compare-card-badge {
+        .panel-flat code {
             font-family: var(--font-mono);
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.86em;
+            background-color: var(--bg-subtle);
             color: var(--emerald);
-            background-color: var(--emerald-tint);
-            padding: 0.18rem 0.55rem;
-            border-radius: 5px;
-            white-space: nowrap;
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
         }
 
-        /* Tab 2 & Tab 3 clean KPI cards */
-        .spotlight-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-            gap: 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .kpi-row {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.7rem;
-            margin-top: 1rem;
-        }
-
-        .kpi-tile {
-            background-color: var(--bg-tint);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 0.8rem 0.9rem;
-        }
-
-        .kpi-label {
-            font-size: 0.83rem;
-            color: var(--ink-secondary);
-        }
-
-        .kpi-num {
-            font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: clamp(1.2rem, 1.65vw, 1.48rem);
-            font-weight: 600;
-            color: var(--emerald);
-            margin-top: 0.22rem;
-        }
-
-        /* Audit flow horizontal ledger */
-        .audit-flow {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0.9rem;
-            margin: 0.9rem 0 1.4rem 0;
-        }
-
-        .audit-step {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 1.1rem 1.2rem;
-        }
-
-        .audit-step-highlight {
-            background-color: var(--emerald-tint);
-            border: 1.5px solid var(--emerald);
-            border-radius: 12px;
-            padding: 1.1rem 1.2rem;
-        }
-
-        .audit-step-k {
-            font-size: 0.86rem;
-            color: var(--ink-secondary);
-            font-weight: 600;
-        }
-
-        .audit-step-v {
-            font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: clamp(1.35rem, 2vw, 1.7rem);
-            font-weight: 600;
-            color: var(--ink-primary);
-            margin: 0.3rem 0;
-        }
-
-        .audit-step-note {
-            font-size: 0.88rem;
-            color: var(--ink-secondary);
-            line-height: 1.55;
-        }
-
-        /* Empty state callout */
-        .empty-bench {
-            background-color: var(--bg-surface);
-            border: 1.5px dashed var(--border-strong);
-            border-radius: 12px;
-            padding: 1.85rem 1.65rem;
-            margin: 0.5rem 0 1rem 0;
-        }
-
-        .empty-bench-title {
-            font-family: var(--font-serif);
-            font-size: 1.28rem;
+        .panel-heading {
+            font-size: 1.02rem;
             font-weight: 700;
-            color: var(--ink-primary);
-            margin: 0 0 0.5rem 0;
+            color: var(--ink);
+            margin: 0 0 0.45rem 0;
         }
 
-        .empty-bench-copy {
-            font-size: 0.97rem;
-            color: var(--ink-secondary);
+        .panel-text {
+            font-size: 0.91rem;
+            color: var(--muted);
             line-height: 1.65;
             margin: 0;
         }
 
-        /* Clean Streamlit native controls */
+        .spotlight-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .kpi-cell {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.7rem 0.8rem;
+        }
+
+        .kpi-k {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .kpi-v {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: clamp(1.1rem, 1.5vw, 1.32rem);
+            font-weight: 600;
+            color: var(--emerald);
+            margin-top: 0.18rem;
+        }
+
+        /* Audit ledger flow (Tab 3) */
+        .audit-ledger {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin: 0.6rem 0 1.25rem 0;
+            overflow: hidden;
+        }
+
+        .audit-cell {
+            padding: 1rem 1.15rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .audit-cell:last-child {
+            border-right: none;
+        }
+
+        .audit-cell.highlight {
+            background-color: var(--emerald-tint);
+        }
+
+        .audit-k {
+            font-size: 0.79rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .audit-v {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0.25rem 0;
+        }
+
+        .audit-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Empty state callout */
+        .empty-state {
+            background-color: var(--bg-surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: 8px;
+            padding: 1.6rem 1.5rem;
+            margin: 0.75rem 0 1rem 0;
+        }
+
+        .empty-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 0.35rem 0;
+        }
+
+        .empty-copy {
+            font-size: 0.91rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Native Streamlit controls */
         div[data-baseweb="select"] > div {
             background-color: var(--bg-surface) !important;
-            border-color: var(--border-subtle) !important;
-            border-radius: 9px !important;
+            border-color: var(--border-strong) !important;
+            border-radius: 6px !important;
             min-height: 44px;
-            font-size: 0.94rem !important;
+            font-size: 0.9rem !important;
         }
 
         div[data-baseweb="select"] > div:hover {
-            border-color: var(--border-strong) !important;
+            border-color: var(--emerald) !important;
         }
 
         section[data-testid="stFileUploaderDropzone"] {
             background-color: var(--bg-surface) !important;
             border: 1.5px dashed var(--border-strong) !important;
-            border-radius: 12px !important;
-            padding: 1.2rem !important;
+            border-radius: 8px !important;
+            padding: 1.15rem !important;
         }
 
         div[data-testid="stExpander"] {
             background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
         }
 
-        /* Primary Navigation Tabs: clean, modern, high clarity */
-        .stTabs [data-baseweb="tab-list"],
-        .stTabs [role="tablist"] {
-            gap: 0.45rem;
-            background-color: var(--bg-secondary);
-            padding: 0.4rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-subtle);
-            margin-bottom: 0.75rem;
-            overflow-x: auto;
-        }
-
-        .stTabs [data-baseweb="tab"],
-        .stTabs [role="tab"] {
-            min-height: 46px;
-            border-radius: 8px;
-            padding: 0.55rem 1.2rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--ink-secondary);
-            white-space: nowrap;
-            transition: background-color 140ms ease, color 140ms ease;
-        }
-
-        .stTabs [data-baseweb="tab"]:hover,
-        .stTabs [role="tab"]:hover {
-            color: var(--ink-primary);
-            background-color: rgba(255, 255, 255, 0.65);
-        }
-
-        .stTabs [aria-selected="true"] {
-            background-color: var(--bg-surface) !important;
-            color: var(--emerald) !important;
-            border: 1.5px solid var(--emerald) !important;
-            box-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
-        }
-
-        .stButton > button, .stDownloadButton > button {
+        .stButton > button,
+        .stDownloadButton > button {
             min-height: 44px;
-            border-radius: 9px;
+            border-radius: 6px;
+            font-family: var(--font-sans);
             font-weight: 600;
-            font-size: 0.92rem;
-            padding-left: 0.65rem;
-            padding-right: 0.65rem;
+            font-size: 0.88rem;
+            padding: 0.45rem 0.95rem;
             background-color: var(--bg-surface);
-            color: var(--ink-primary);
+            color: var(--ink);
             border: 1px solid var(--border-strong);
             transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
         }
 
-        .stButton > button:hover, .stDownloadButton > button:hover {
-            background-color: var(--bg-tint);
+        .stButton > button:hover,
+        .stDownloadButton > button:hover {
+            background-color: var(--bg-subtle);
             border-color: var(--emerald);
             color: var(--emerald);
         }
@@ -948,7 +854,7 @@ def inject_styles() -> None:
         .stButton > button[kind="primary"],
         .stButton > button[data-testid="stBaseButton-primary"] {
             background-color: var(--emerald);
-            color: var(--bg-surface);
+            color: #FFFFFF;
             border-color: var(--emerald);
         }
 
@@ -956,7 +862,7 @@ def inject_styles() -> None:
         .stButton > button[data-testid="stBaseButton-primary"]:hover {
             background-color: var(--emerald-dark);
             border-color: var(--emerald-dark);
-            color: var(--bg-surface);
+            color: #FFFFFF;
         }
 
         button:focus-visible,
@@ -967,44 +873,60 @@ def inject_styles() -> None:
             outline-offset: 2px !important;
         }
 
-        /* Laptop & Tablet breakpoint */
+        /* Tablet & small laptop state */
         @media (max-width: 960px) {
-            .masthead-grid,
-            .spotlight-grid {
-                grid-template-columns: 1fr;
-            }
-            .kpi-row {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
             .block-container {
                 padding-left: 1.25rem;
                 padding-right: 1.25rem;
             }
-            .stButton > button {
-                padding-left: 0.35rem;
-                padding-right: 0.35rem;
-                font-size: 0.84rem;
+            .spotlight-layout {
+                grid-template-columns: 1fr;
+            }
+            .kpi-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .audit-ledger {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .audit-cell {
+                border-bottom: 1px solid var(--border);
+            }
+            .telemetry-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .telemetry-cell {
+                border-bottom: 1px solid var(--border);
             }
         }
 
-        /* Mobile breakpoint */
+        /* Mobile phone state */
         @media (max-width: 640px) {
             .block-container {
-                padding-top: 3.5rem;
+                padding-top: 1.6rem;
                 padding-left: 0.9rem;
                 padding-right: 0.9rem;
             }
-            .masthead {
-                padding: 1.2rem 1.1rem;
+            .header-ledger {
+                width: 100%;
             }
-            .verdict-card {
-                padding: 1.25rem 1.15rem;
+            .ledger-item {
+                flex: 1 1 30%;
+                padding: 0.2rem 0.65rem;
             }
-            .verdict-score-block {
+            .verdict-panel {
+                padding: 1.15rem 1.1rem;
+            }
+            .verdict-confidence {
                 text-align: left;
                 width: 100%;
             }
-            .meta-grid {
+            .audit-ledger {
+                grid-template-columns: 1fr;
+            }
+            .audit-cell {
+                border-right: none;
+            }
+            .telemetry-strip {
                 grid-template-columns: 1fr 1fr;
             }
         }
@@ -1140,8 +1062,8 @@ def style_matplotlib_ax(ax) -> None:
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_color(PALETTE["border_strong"])
     ax.spines["bottom"].set_color(PALETTE["border_strong"])
-    ax.tick_params(colors=PALETTE["ink"], labelsize=9)
-    ax.grid(axis="y", color=PALETTE["border"], linestyle="--", linewidth=0.7, alpha=0.75)
+    ax.tick_params(colors=PALETTE["ink"], labelsize=8.8)
+    ax.grid(axis="y", color=PALETTE["border"], linestyle="--", linewidth=0.7, alpha=0.85)
     ax.set_axisbelow(True)
 
 
@@ -1152,8 +1074,8 @@ def make_luminance_histogram_fig(pil_img: Image.Image, clip_limit: float = 2.0, 
     l_orig = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)[:, :, 0].ravel()
     l_enh = cv2.cvtColor(rgb_clahe, cv2.COLOR_RGB2LAB)[:, :, 0].ravel()
 
-    fig, ax = plt.subplots(figsize=(6.8, 3.3), dpi=130)
-    fig.patch.set_facecolor(PALETTE["canvas"])
+    fig, ax = plt.subplots(figsize=(7.2, 3.1), dpi=130)
+    fig.patch.set_facecolor(PALETTE["surface"])
     style_matplotlib_ax(ax)
 
     bins = np.linspace(0, 255, 48)
@@ -1164,36 +1086,36 @@ def make_luminance_histogram_fig(pil_img: Image.Image, clip_limit: float = 2.0, 
         alpha=0.45,
         color=PALETTE["muted"],
         edgecolor=PALETTE["ink"],
-        linewidth=0.6,
-        label=f"Asli (SD={np.std(l_orig):.1f})",
+        linewidth=0.5,
+        label=f"RGB Asli (SD={np.std(l_orig):.1f})",
     )
     ax.hist(
         l_enh,
         bins=bins,
         density=True,
-        alpha=0.52,
+        alpha=0.55,
         color=PALETTE["emerald"],
         edgecolor=PALETTE["emerald"],
-        linewidth=0.8,
+        linewidth=0.7,
         label=f"CLAHE clip={clip_limit:.1f}, tile={tile_size}x{tile_size} (SD={np.std(l_enh):.1f})",
     )
     ax.set_title(
         "Distribusi Luminance (Kanal L pada Ruang LAB) Sebelum vs Sesudah CLAHE",
-        fontsize=10.5,
+        fontsize=10,
         fontweight="bold",
         color=PALETTE["ink"],
         pad=10,
     )
-    ax.set_xlabel("Intensitas Luminance (0 = gelap, 255 = terang)", fontsize=9, color=PALETTE["ink"])
-    ax.set_ylabel("Kepadatan Piksel", fontsize=9, color=PALETTE["ink"])
-    ax.legend(frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=8.5)
+    ax.set_xlabel("Intensitas Luminance (0 = gelap, 255 = terang)", fontsize=8.8, color=PALETTE["ink"])
+    ax.set_ylabel("Kepadatan Piksel", fontsize=8.8, color=PALETTE["ink"])
+    ax.legend(frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=8.3)
     fig.tight_layout()
     return fig, rgb_clahe
 
 
 def make_metric_comparison_fig(summary_df: pd.DataFrame, split_mode: str):
-    fig, ax = plt.subplots(figsize=(7.6, 3.6), dpi=130)
-    fig.patch.set_facecolor(PALETTE["canvas"])
+    fig, ax = plt.subplots(figsize=(7.8, 3.6), dpi=130)
+    fig.patch.set_facecolor(PALETTE["surface"])
     style_matplotlib_ax(ax)
 
     models = summary_df["model"].tolist()
@@ -1230,18 +1152,18 @@ def make_metric_comparison_fig(summary_df: pd.DataFrame, split_mode: str):
             )
 
     ax.set_xticks(x)
-    ax.set_xticklabels(models, fontsize=9, color=PALETTE["ink"])
+    ax.set_xticklabels(models, fontsize=8.8, color=PALETTE["ink"])
     ax.set_ylim(0, 114)
-    ax.set_ylabel("Skor (%)", fontsize=9.5, color=PALETTE["ink"])
-    ax.set_title(title, fontsize=10.5, fontweight="bold", color=PALETTE["ink"], pad=12)
+    ax.set_ylabel("Skor (%)", fontsize=9, color=PALETTE["ink"])
+    ax.set_title(title, fontsize=10, fontweight="bold", color=PALETTE["ink"], pad=12)
     ax.legend(
         loc="upper center",
-        bbox_to_anchor=(0.5, -0.14),
+        bbox_to_anchor=(0.5, -0.15),
         ncol=3,
         frameon=True,
         facecolor=PALETTE["surface"],
         edgecolor=PALETTE["border"],
-        fontsize=8.8,
+        fontsize=8.5,
     )
     fig.tight_layout()
     return fig
@@ -1249,7 +1171,7 @@ def make_metric_comparison_fig(summary_df: pd.DataFrame, split_mode: str):
 
 def make_learning_curve_fig(model_keys: list[str]):
     fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.5), dpi=130)
-    fig.patch.set_facecolor(PALETTE["canvas"])
+    fig.patch.set_facecolor(PALETTE["surface"])
 
     line_colors = [PALETTE["emerald"], PALETTE["brass"], PALETTE["crimson"], PALETTE["muted"]]
 
@@ -1267,52 +1189,102 @@ def make_learning_curve_fig(model_keys: list[str]):
         color = line_colors[idx % len(line_colors)]
         short_name = MODEL_META[key]["csv_name"]
 
-        axes[0].plot(epochs, hist["train_loss"], linestyle="--", marker="o", markersize=3.5, color=color, alpha=0.65, label=f"{short_name} (Train)")
-        axes[0].plot(epochs, hist["val_loss"], linestyle="-", marker="s", markersize=4, linewidth=1.8, color=color, label=f"{short_name} (Val)")
+        axes[0].plot(
+            epochs,
+            hist["train_loss"],
+            linestyle="--",
+            marker="o",
+            markersize=3.2,
+            color=color,
+            alpha=0.65,
+            label=f"{short_name} (Train)",
+        )
+        axes[0].plot(
+            epochs,
+            hist["val_loss"],
+            linestyle="-",
+            marker="s",
+            markersize=3.8,
+            linewidth=1.8,
+            color=color,
+            label=f"{short_name} (Val)",
+        )
 
-        axes[1].plot(epochs, [v * 100 for v in hist["train_acc"]], linestyle="--", marker="o", markersize=3.5, color=color, alpha=0.65, label=f"{short_name} (Train Acc)")
-        axes[1].plot(epochs, [v * 100 for v in hist["val_f1_macro"]], linestyle="-", marker="s", markersize=4, linewidth=1.8, color=color, label=f"{short_name} (Val F1)")
+        axes[1].plot(
+            epochs,
+            [v * 100 for v in hist["train_acc"]],
+            linestyle="--",
+            marker="o",
+            markersize=3.2,
+            color=color,
+            alpha=0.65,
+            label=f"{short_name} (Train Acc)",
+        )
+        axes[1].plot(
+            epochs,
+            [v * 100 for v in hist["val_f1_macro"]],
+            linestyle="-",
+            marker="s",
+            markersize=3.8,
+            linewidth=1.8,
+            color=color,
+            label=f"{short_name} (Val F1)",
+        )
 
     if not plotted_any:
         plt.close(fig)
         return None
 
-    axes[0].set_title("Penurunan Loss Training vs Validasi per Epoch", fontsize=9.8, fontweight="bold", color=PALETTE["ink"])
-    axes[0].set_xlabel("Epoch", fontsize=8.8)
-    axes[0].set_ylabel("Cross-Entropy Loss", fontsize=8.8)
-    axes[0].legend(frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=7.5)
+    axes[0].set_title("Penurunan Loss Training vs Validasi per Epoch", fontsize=9.6, fontweight="bold", color=PALETTE["ink"])
+    axes[0].set_xlabel("Epoch", fontsize=8.6)
+    axes[0].set_ylabel("Cross-Entropy Loss", fontsize=8.6)
+    axes[0].legend(frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=7.4)
 
-    axes[1].set_title("Akurasi Training vs Macro F1 Validasi per Epoch", fontsize=9.8, fontweight="bold", color=PALETTE["ink"])
-    axes[1].set_xlabel("Epoch", fontsize=8.8)
-    axes[1].set_ylabel("Skor (%)", fontsize=8.8)
+    axes[1].set_title("Akurasi Training vs Macro F1 Validasi per Epoch", fontsize=9.6, fontweight="bold", color=PALETTE["ink"])
+    axes[1].set_xlabel("Epoch", fontsize=8.6)
+    axes[1].set_ylabel("Skor (%)", fontsize=8.6)
     axes[1].set_ylim(0, 108)
-    axes[1].legend(frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=7.5)
+    axes[1].legend(frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=7.4)
 
     fig.tight_layout()
     return fig
 
 
 def make_all_models_prob_fig(results_df: pd.DataFrame, palsu_threshold: float):
-    fig, ax = plt.subplots(figsize=(7.2, 2.9), dpi=130)
-    fig.patch.set_facecolor(PALETTE["canvas"])
+    fig, ax = plt.subplots(figsize=(7.0, 2.8), dpi=130)
+    fig.patch.set_facecolor(PALETTE["surface"])
     style_matplotlib_ax(ax)
 
     y = np.arange(len(results_df))
     probs_palsu = results_df["Prob. Palsu (%)"].values
     bar_colors = [PALETTE["crimson"] if p >= palsu_threshold * 100 else PALETTE["emerald"] for p in probs_palsu]
 
-    bars = ax.barh(y, probs_palsu, color=bar_colors, height=0.52)
-    ax.axvline(palsu_threshold * 100, color=PALETTE["brass"], linestyle="--", linewidth=1.8, label=f"Ambang Palsu ({palsu_threshold * 100:.0f}%)")
+    bars = ax.barh(y, probs_palsu, color=bar_colors, height=0.5)
+    ax.axvline(
+        palsu_threshold * 100,
+        color=PALETTE["brass"],
+        linestyle="--",
+        linewidth=1.7,
+        label=f"Ambang Palsu ({palsu_threshold * 100:.0f}%)",
+    )
 
     for bar, val in zip(bars, probs_palsu):
-        ax.text(min(val + 1.8, 95), bar.get_y() + bar.get_height() / 2, f"{val:.2f}%", va="center", fontsize=8.5, color=PALETTE["ink"], fontweight="bold")
+        ax.text(
+            min(val + 1.8, 94),
+            bar.get_y() + bar.get_height() / 2,
+            f"{val:.2f}%",
+            va="center",
+            fontsize=8.3,
+            color=PALETTE["ink"],
+            fontweight="bold",
+        )
 
     ax.set_yticks(y)
-    ax.set_yticklabels(results_df["Model"].tolist(), fontsize=8.6)
-    ax.set_xlim(0, 105)
-    ax.set_xlabel("Probabilitas Kelas Palsu (%)", fontsize=8.8)
-    ax.set_title("Perbandingan Probabilitas Palsu dari Keempat Model pada Citra Aktif", fontsize=9.8, fontweight="bold", color=PALETTE["ink"], pad=8)
-    ax.legend(loc="lower right", frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=8.2)
+    ax.set_yticklabels(results_df["Model"].tolist(), fontsize=8.5)
+    ax.set_xlim(0, 106)
+    ax.set_xlabel("Probabilitas Kelas Palsu (%)", fontsize=8.6)
+    ax.set_title("Perbandingan Probabilitas Palsu dari Keempat Model pada Citra Aktif", fontsize=9.6, fontweight="bold", color=PALETTE["ink"], pad=8)
+    ax.legend(loc="lower right", frameon=True, facecolor=PALETTE["surface"], edgecolor=PALETTE["border"], fontsize=8.0)
     ax.invert_yaxis()
     fig.tight_layout()
     return fig
@@ -1328,50 +1300,41 @@ def get_model_summary_row(summary_df: pd.DataFrame | None, model_key: str) -> di
     return matched.iloc[0].to_dict()
 
 
-def render_masthead(
+def render_header(
     selected_key: str,
-    default_key: str,
     palsu_threshold: float,
     audit: dict | None,
     summary_df: pd.DataFrame | None,
 ) -> None:
     meta = MODEL_META[selected_key]
     row = get_model_summary_row(summary_df, selected_key)
-    cv4_f1 = f"{row['cv4_f1_macro'] * 100:.2f}%" if row else "N/A"
+    cv4_f1 = f"{row['cv4_f1_macro'] * 100:.1f}%" if row else "N/A"
     clean_total = audit["clean_total"] if audit else 200
     asli_total = audit["class_counts_clean"].get("Asli", 0) if audit else 180
     palsu_total = audit["class_counts_clean"].get("Palsu", 0) if audit else 20
-    best_tag = (
-        '<span class="tag-functional tag-brass">Model Terbaik CV4</span>'
-        if selected_key == default_key
-        else '<span class="tag-functional tag-emerald">Aktif</span>'
-    )
 
     st.html(
         f"""
-        <div class="masthead">
-            <div class="masthead-grid">
-                <div>
-                    <h1 class="masthead-title">Laboratorium Verifikasi Keaslian Uang Rupiah</h1>
-                    <p class="masthead-desc">
-                        Inspeksi citra tanda air (watermark) pecahan Rp 50.000 dan Rp 100.000 berbasis Custom CNN
-                        dan MobileNetV2 dengan analisis kontras CLAHE serta peta aktivasi Grad-CAM.
-                    </p>
-                    <div class="masthead-meta-line">
-                        <span>Dataset bersih: <span class="masthead-fact-num">{clean_total}</span> citra ({asli_total} Asli, {palsu_total} Palsu)</span>
-                        <span>Model terlatih: <span class="masthead-fact-num">4</span></span>
-                        <span>Validasi: <span class="masthead-fact-num">Group-Aware 4-Fold CV</span></span>
-                    </div>
+        <div class="app-header">
+            <div class="app-header-main">
+                <h1 class="app-title">Verifikasi Keaslian Uang Rupiah</h1>
+                <p class="app-subtitle">
+                    Inspeksi citra tanda air pecahan Rp 50.000 dan Rp 100.000 berbasis CNN, CLAHE, dan Grad-CAM
+                    (dataset bersih {clean_total} citra: {asli_total} Asli, {palsu_total} Palsu).
+                </p>
+            </div>
+            <div class="header-ledger" aria-label="Status konfigurasi model aktif">
+                <div class="ledger-item">
+                    <div class="ledger-k">Model Aktif</div>
+                    <div class="ledger-v">{meta['csv_name']}</div>
                 </div>
-                <div class="engine-status-pill">
-                    <div class="engine-status-top">
-                        <span class="engine-status-label">Model Aktif</span>
-                        {best_tag}
-                    </div>
-                    <div class="engine-status-name">{meta['label']}</div>
-                    <div class="engine-status-sub">
-                        {meta['preproc_short']} &middot; Ambang Palsu <span class="mono-val">{palsu_threshold:.2f}</span> &middot; CV4 F1 <span class="mono-val">{cv4_f1}</span>
-                    </div>
+                <div class="ledger-item">
+                    <div class="ledger-k">Ambang Palsu</div>
+                    <div class="ledger-v mono">{palsu_threshold * 100:.0f}%</div>
+                </div>
+                <div class="ledger-item">
+                    <div class="ledger-k">CV4 Macro F1</div>
+                    <div class="ledger-v mono" style="color:var(--emerald);">{cv4_f1}</div>
                 </div>
             </div>
         </div>
@@ -1384,8 +1347,12 @@ def _reset_holdout_filters() -> None:
     st.session_state["holdout_denom_filter"] = "Semua"
 
 
-def _pick_holdout_sample(filename: str) -> None:
-    st.session_state["holdout_sample_select"] = filename
+def _quick_select_class(target_class: str, test_df: pd.DataFrame) -> None:
+    st.session_state["holdout_class_filter"] = target_class
+    st.session_state["holdout_denom_filter"] = "Semua"
+    subset = test_df[test_df["class_name"] == target_class]
+    if not subset.empty:
+        st.session_state["holdout_sample_select"] = subset.iloc[0]["clean_filename"]
 
 
 def render_classification_tab(
@@ -1399,199 +1366,149 @@ def render_classification_tab(
     df_splits = load_csv_if_exists(str(SPLITS_DIR / "dataset_splits.csv"))
     test_df = df_splits[df_splits["split"] == "test"].reset_index(drop=True) if df_splits is not None else None
 
-    st.html(
-        '<div class="section-head compact-top"><span class="section-num">01</span>'
-        '<h2 class="section-title">Pemilihan Spesimen Citra</h2></div>'
-    )
-
-    col_input, col_dossier = st.columns([1.3, 1.0], gap="large")
-
     pil_img = None
     source_caption = ""
     specimen_name = ""
     ground_truth = None
     ground_truth_class = None
 
-    with col_input:
-        st.html('<div class="sub-step-label first">A. Sumber Gambar</div>')
+    st.html(
+        '<div class="sec-head first"><h2 class="sec-title">Pilih Spesimen Citra</h2>'
+        '<span class="sec-note">Gunakan sampel data uji holdout atau unggah foto area watermark</span></div>'
+    )
+
+    src_col, quick_col = st.columns([1.6, 1.0], gap="large")
+    with src_col:
         input_mode = st.radio(
-            "Pilih sumber citra uji",
-            options=["Gunakan sampel data uji (Holdout Test)", "Unggah foto uang sendiri"],
+            "Sumber citra uji",
+            options=["Gunakan sampel uji (Holdout)", "Unggah foto uang sendiri"],
             horizontal=True,
-            label_visibility="collapsed",
             key="input_mode_radio",
         )
-
-        if input_mode == "Unggah foto uang sendiri":
-            st.html('<div class="sub-step-label">B. Unggah Citra Watermark</div>')
-            uploaded = st.file_uploader(
-                "Unggah foto close-up area watermark uang Rupiah (JPG atau PNG)",
-                type=["jpg", "jpeg", "png"],
-                help="Gunakan foto area tanda air (watermark) pecahan Rp 50.000 atau Rp 100.000 saat diterawang.",
-            )
-            if uploaded is not None:
-                try:
-                    pil_img = ImageOps.exif_transpose(Image.open(uploaded))
-                    pil_img.load()
-                    specimen_name = uploaded.name
-                    source_caption = f"Unggahan pengguna: {uploaded.name}"
-                except (UnidentifiedImageError, OSError) as exc:
-                    st.error(
-                        f"Berkas tidak dapat dibaca sebagai citra yang valid ({exc}). "
-                        "Pastikan file berformat JPG atau PNG dan tidak rusak."
-                    )
-                    return
-        else:
-            if test_df is None or test_df.empty:
-                st.error(
-                    "Data uji holdout tidak ditemukan di data/splits/dataset_splits.csv. "
-                    "Jalankan python -m src.data_audit terlebih dahulu."
-                )
-                return
-
-            st.html('<div class="sub-step-label">B. Filter Kelas & Pecahan</div>')
-            f_col1, f_col2 = st.columns(2, gap="medium")
-            with f_col1:
-                class_filter = st.selectbox(
-                    "Filter kelas aktual",
-                    options=["Semua", "Asli", "Palsu"],
-                    key="holdout_class_filter",
-                )
-            with f_col2:
-                denom_options = ["Semua"] + sorted(test_df["denomination"].unique().tolist())
-                denom_filter = st.selectbox(
-                    "Filter pecahan",
-                    options=denom_options,
-                    key="holdout_denom_filter",
-                )
-
-            filtered_df = test_df.copy()
-            if class_filter != "Semua":
-                filtered_df = filtered_df[filtered_df["class_name"] == class_filter]
-            if denom_filter != "Semua":
-                filtered_df = filtered_df[filtered_df["denomination"] == denom_filter]
-            filtered_df = filtered_df.reset_index(drop=True)
-
-            if filtered_df.empty:
-                st.warning(
-                    "Tidak ada sampel holdout yang cocok dengan kombinasi filter kelas dan pecahan tersebut. "
-                    "Pada split holdout, seluruh 5 sampel kelas Palsu berasal dari pecahan Rp 50.000 (grup 50P_1)."
-                )
+    with quick_col:
+        if input_mode == "Gunakan sampel uji (Holdout)" and test_df is not None and not test_df.empty:
+            st.caption("Pintasan demo cepat:")
+            qb1, qb2 = st.columns(2, gap="small")
+            with qb1:
                 st.button(
-                    "Reset Filter Sampel Holdout",
-                    key="reset_holdout_filter",
-                    on_click=_reset_holdout_filters,
+                    "Contoh Asli",
+                    key="btn_quick_asli",
+                    width="stretch",
+                    on_click=_quick_select_class,
+                    args=("Asli", test_df),
+                )
+            with qb2:
+                st.button(
+                    "Contoh Palsu",
+                    key="btn_quick_palsu",
+                    width="stretch",
+                    on_click=_quick_select_class,
+                    args=("Palsu", test_df),
+                )
+
+    if input_mode == "Unggah foto uang sendiri":
+        uploaded = st.file_uploader(
+            "Unggah foto close-up area watermark uang Rupiah (JPG atau PNG)",
+            type=["jpg", "jpeg", "png"],
+            help="Gunakan foto close-up tanda air pecahan Rp 50.000 atau Rp 100.000 saat diterawang.",
+        )
+        if uploaded is not None:
+            try:
+                pil_img = ImageOps.exif_transpose(Image.open(uploaded))
+                pil_img.load()
+                specimen_name = uploaded.name
+                source_caption = f"Unggahan pengguna: {uploaded.name}"
+            except (UnidentifiedImageError, OSError) as exc:
+                st.error(
+                    f"Berkas tidak dapat dibaca sebagai citra yang valid ({exc}). "
+                    "Pastikan file berformat JPG atau PNG dan tidak rusak."
                 )
                 return
-
-            st.html('<div class="sub-step-label">C. Pilih Spesimen Uji</div>')
-            filenames = filtered_df["clean_filename"].tolist()
-            label_map = {
-                row["clean_filename"]: f"{row['clean_filename']} ({row['class_name']}, {row['denomination']}, grup {row['group_id']})"
-                for _, row in filtered_df.iterrows()
-            }
-            if st.session_state.get("holdout_sample_select") not in filenames:
-                st.session_state["holdout_sample_select"] = filenames[0]
-
-            selected_filename = st.selectbox(
-                f"Daftar spesimen ({len(filenames)} tersedia)",
-                options=filenames,
-                format_func=lambda fn: label_map.get(fn, fn),
-                key="holdout_sample_select",
-            )
-
-            # Quick-pick representative specimens (up to 4) for single-click inspection during demo
-            quick_df = filtered_df.head(4)
-            st.caption("Pilihan cepat dari filter aktif:")
-            q_cols = st.columns(len(quick_df), gap="small")
-            for idx_q, (_, q_row) in enumerate(quick_df.iterrows()):
-                q_path = resolve_clean_image_path(q_row)
-                q_fname = q_row["clean_filename"]
-                with q_cols[idx_q]:
-                    if q_path.exists():
-                        st.image(str(q_path), width="stretch")
-                    is_active = q_fname == selected_filename
-                    btn_label = f"{q_row['class_name']} #{idx_q + 1}"
-                    st.button(
-                        btn_label,
-                        key=f"quick_pick_{q_fname}",
-                        type="primary" if is_active else "secondary",
-                        width="stretch",
-                        on_click=_pick_holdout_sample,
-                        args=(q_fname,),
-                    )
-
-            row = filtered_df[filtered_df["clean_filename"] == selected_filename].iloc[0]
-            sample_path = resolve_clean_image_path(row)
-            if not sample_path.exists():
-                st.error(f"File sampel tidak ditemukan di {sample_path}.")
-                return
-            try:
-                pil_img = ImageOps.exif_transpose(Image.open(sample_path))
-                pil_img.load()
-                specimen_name = row["clean_filename"]
-                source_caption = f"Holdout Test: {row['clean_filename']} (grup {row['group_id']})"
-                ground_truth = f"{row['class_name']} ({row['denomination']})"
-                ground_truth_class = row["class_name"]
-            except (UnidentifiedImageError, OSError) as exc:
-                st.error(f"Gagal membuka sampel uji: {exc}")
-                return
-
-    with col_dossier:
-        if pil_img is None:
+        else:
             st.html(
                 """
-                <div class="empty-bench">
-                    <div class="empty-bench-title">Menunggu Spesimen Citra</div>
-                    <p class="empty-bench-copy">
-                        Belum ada gambar yang dipilih. Unggah foto close-up area tanda air (watermark)
-                        pecahan Rp 50.000 atau Rp 100.000 di panel kiri, atau gunakan sampel data uji
-                        <em>Holdout Test</em> untuk mulai memeriksa.
+                <div class="empty-state">
+                    <div class="empty-title">Belum ada foto yang diunggah</div>
+                    <p class="empty-copy">
+                        Pilih file foto close-up area tanda air pecahan Rp 50.000 atau Rp 100.000 di kotak unggah di atas,
+                        atau pindah ke mode <strong>Gunakan sampel uji (Holdout)</strong> untuk langsung mencoba data uji bawaan.
                     </p>
                 </div>
                 """
             )
             return
+    else:
+        if test_df is None or test_df.empty:
+            st.error(
+                "Data uji holdout tidak ditemukan di data/splits/dataset_splits.csv. "
+                "Jalankan python -m src.data_audit terlebih dahulu."
+            )
+            return
 
-        stats = compute_image_stats(pil_img)
-        gt_badge = ""
-        if ground_truth:
-            gt_tag_class = "tag-emerald" if ground_truth_class == "Asli" else "tag-crimson"
-            gt_badge = f'<span class="tag-functional {gt_tag_class}">Aktual: {ground_truth}</span>'
+        c1, c2, c3 = st.columns([0.85, 0.95, 1.8], gap="medium")
+        with c1:
+            class_filter = st.selectbox(
+                "Filter kelas aktual",
+                options=["Semua", "Asli", "Palsu"],
+                key="holdout_class_filter",
+            )
+        with c2:
+            denom_options = ["Semua"] + sorted(test_df["denomination"].unique().tolist())
+            denom_filter = st.selectbox(
+                "Filter pecahan",
+                options=denom_options,
+                key="holdout_denom_filter",
+            )
 
-        st.html(
-            f"""
-            <div class="surface-panel-accent" style="margin-bottom:0.7rem;">
-                <div class="dossier-header-row">
-                    <span class="panel-title" style="margin:0;">Ringkasan Citra Aktif</span>
-                    {gt_badge}
-                </div>
-                <p class="dossier-source">{source_caption}</p>
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <div class="meta-item-k">Resolusi</div>
-                        <div class="meta-item-v">{stats['width']} x {stats['height']} px</div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="meta-item-k">Rasio Aspek</div>
-                        <div class="meta-item-v">{stats['aspect']} : 1</div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="meta-item-k">Luminance (L)</div>
-                        <div class="meta-item-v">{stats['mean_l']} / 255</div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="meta-item-k">Kontras (SD-L)</div>
-                        <div class="meta-item-v">{stats['std_l']}</div>
-                    </div>
-                </div>
-            </div>
-            """
-        )
-        st.image(pil_img.convert("RGB"), caption=f"Pratinjau spesimen: {specimen_name}", width="stretch")
+        filtered_df = test_df.copy()
+        if class_filter != "Semua":
+            filtered_df = filtered_df[filtered_df["class_name"] == class_filter]
+        if denom_filter != "Semua":
+            filtered_df = filtered_df[filtered_df["denomination"] == denom_filter]
+        filtered_df = filtered_df.reset_index(drop=True)
+
+        if filtered_df.empty:
+            st.warning(
+                "Tidak ada sampel holdout yang cocok dengan kombinasi filter tersebut. "
+                "Pada split holdout, seluruh 5 sampel Palsu berasal dari pecahan Rp 50.000 (grup 50P_1)."
+            )
+            st.button("Reset Filter Sampel", key="reset_holdout_filter", on_click=_reset_holdout_filters)
+            return
+
+        filenames = filtered_df["clean_filename"].tolist()
+        label_map = {
+            row["clean_filename"]: f"{row['clean_filename']} ({row['class_name']}, {row['denomination']}, grup {row['group_id']})"
+            for _, row in filtered_df.iterrows()
+        }
+        if st.session_state.get("holdout_sample_select") not in filenames:
+            st.session_state["holdout_sample_select"] = filenames[0]
+
+        with c3:
+            selected_filename = st.selectbox(
+                f"Spesimen uji ({len(filenames)} tersedia)",
+                options=filenames,
+                format_func=lambda fn: label_map.get(fn, fn),
+                key="holdout_sample_select",
+            )
+
+        row = filtered_df[filtered_df["clean_filename"] == selected_filename].iloc[0]
+        sample_path = resolve_clean_image_path(row)
+        if not sample_path.exists():
+            st.error(f"File sampel tidak ditemukan di {sample_path}.")
+            return
+        try:
+            pil_img = ImageOps.exif_transpose(Image.open(sample_path))
+            pil_img.load()
+            specimen_name = row["clean_filename"]
+            source_caption = f"Holdout Test: {row['clean_filename']} (grup {row['group_id']})"
+            ground_truth = f"{row['class_name']} ({row['denomination']})"
+            ground_truth_class = row["class_name"]
+        except (UnidentifiedImageError, OSError) as exc:
+            st.error(f"Gagal membuka sampel uji: {exc}")
+            return
 
     # Run inference on selected model
-    with st.spinner(f"Menjalankan inferensi {MODEL_META[selected_key]['label']} dan menghitung aktivasi spasial..."):
+    with st.spinner(f"Menjalankan inferensi {MODEL_META[selected_key]['label']}..."):
         try:
             model, ckpt = load_trained_model(str(selected_path))
             probs, processed_rgb, gradcam_overlay = run_prediction(
@@ -1605,7 +1522,7 @@ def render_classification_tab(
         except Exception as exc:
             st.error(
                 f"Inferensi gagal dijalankan ({exc}). "
-                "Periksa kembali kelengkapan checkpoint model di folder models/."
+                "Periksa kembali kelengkapan file model di folder models/."
             )
             return
 
@@ -1614,153 +1531,153 @@ def render_classification_tab(
     prob_palsu = float(probs[palsu_idx])
     pred_is_palsu = prob_palsu >= palsu_threshold
     pred_class = "Palsu" if pred_is_palsu else "Asli"
-    pred_headline = "PALSU (Terindikasi Tidak Asli)" if pred_is_palsu else "ASLI (Terverifikasi Asli)"
+    pred_headline = "Terindikasi Palsu" if pred_is_palsu else "Terverifikasi Asli"
     confidence = (prob_palsu if pred_is_palsu else prob_asli) * 100.0
     margin_pct = abs(prob_palsu - palsu_threshold) * 100.0
-    card_class = "verdict-palsu" if pred_is_palsu else "verdict-asli"
+    state_cls = "is-palsu" if pred_is_palsu else "is-asli"
     verdict_icon = SVG_ICONS["palsu"] if pred_is_palsu else SVG_ICONS["asli"]
-    preproc_text = "CLAHE (LAB Luminance)" if ckpt.get("use_clahe") else "RGB Standar (Tanpa CLAHE)"
+    preproc_text = "CLAHE (LAB Luminance)" if ckpt.get("use_clahe") else "RGB Standar"
 
-    match_html = ""
+    match_chip = ""
     if ground_truth_class is not None:
         is_correct = pred_class == ground_truth_class
-        match_tag = "tag-emerald" if is_correct else "tag-crimson"
-        match_text = "Sesuai Label Aktual" if is_correct else "Berbeda dari Label Aktual"
-        match_html = f'<span class="tag-functional {match_tag}" style="margin-top:0.5rem;">{match_text}</span>'
+        chip_cls = "chip-emerald" if is_correct else "chip-crimson"
+        chip_txt = f"Sesuai label aktual ({ground_truth})" if is_correct else f"Berbeda dari label aktual ({ground_truth})"
+        match_chip = f'<div style="margin-top:0.35rem;"><span class="status-chip {chip_cls}">{chip_txt}</span></div>'
 
-    # HERO FOCAL POINT: Classification Result
-    st.html(
-        '<div class="section-head"><span class="section-num">02</span>'
-        '<h2 class="section-title">Hasil Klasifikasi Keaslian</h2></div>'
-    )
-
+    # PRIMARY FOCAL POINT: Clean architectural verdict panel
     st.html(
         f"""
-        <div class="verdict-card {card_class}">
-            <div class="verdict-top">
-                <div class="verdict-status-row">
-                    <div class="verdict-icon-wrap">{verdict_icon}</div>
+        <div class="verdict-panel {state_cls}">
+            <div class="verdict-header">
+                <div class="verdict-id">
+                    <div class="verdict-icon-box">{verdict_icon}</div>
                     <div>
-                        <div class="verdict-kicker">Status Prediksi Model</div>
+                        <div class="verdict-kicker">Hasil Klasifikasi Model</div>
                         <div class="verdict-headline">{pred_headline}</div>
-                        {match_html}
+                        {match_chip}
                     </div>
                 </div>
-                <div class="verdict-score-block">
-                    <div class="verdict-score-label">Keyakinan Prediksi</div>
-                    <div class="verdict-score-num">{confidence:.2f}%</div>
+                <div class="verdict-confidence">
+                    <div class="verdict-conf-label">Keyakinan Prediksi</div>
+                    <div class="verdict-conf-num">{confidence:.2f}%</div>
                 </div>
             </div>
-            <div class="prob-bar-wrap">
-                <div class="prob-bar-labels">
-                    <span style="color:var(--emerald);">Probabilitas Asli: <span class="mono-val" style="color:var(--emerald);">{prob_asli * 100:.2f}%</span></span>
-                    <span style="color:var(--crimson);">Probabilitas Palsu: <span class="mono-val" style="color:var(--crimson);">{prob_palsu * 100:.2f}%</span></span>
-                </div>
-                <div class="prob-bar-track" role="img" aria-label="Proporsi probabilitas Asli {prob_asli * 100:.1f} persen dan Palsu {prob_palsu * 100:.1f} persen">
-                    <div class="prob-seg-asli" style="width:{prob_asli * 100:.2f}%;"></div>
-                    <div class="prob-seg-palsu" style="width:{prob_palsu * 100:.2f}%;"></div>
-                    <div class="prob-threshold-marker" style="left:{(1.0 - palsu_threshold) * 100:.1f}%;" title="Batas keputusan ambang Palsu"></div>
-                </div>
+            <div class="prob-strip-labels">
+                <span style="color:var(--emerald);">Asli: <span class="mono">{prob_asli * 100:.2f}%</span></span>
+                <span style="color:var(--crimson);">Palsu: <span class="mono">{prob_palsu * 100:.2f}%</span></span>
             </div>
-            <div class="verdict-support-meta">
-                <span>Model: <strong style="color:var(--ink-primary);">{MODEL_META[selected_key]['label']}</strong></span>
-                <span>Pra-pemrosesan: <strong style="color:var(--ink-primary);">{preproc_text}</strong></span>
-                <span>Ambang Palsu: <span class="mono-val">{palsu_threshold * 100:.0f}%</span> (garis kuningan)</span>
-                <span>Jarak dari ambang: <span class="mono-val">{margin_pct:.2f} poin %</span></span>
+            <div class="prob-track" role="img" aria-label="Proporsi probabilitas Asli {prob_asli * 100:.1f} persen dan Palsu {prob_palsu * 100:.1f} persen">
+                <div class="prob-fill-asli" style="width:{prob_asli * 100:.2f}%;"></div>
+                <div class="prob-fill-palsu" style="width:{prob_palsu * 100:.2f}%;"></div>
+                <div class="prob-tick" style="left:{(1.0 - palsu_threshold) * 100:.1f}%;" title="Batas ambang Palsu"></div>
+            </div>
+            <div class="verdict-meta-row">
+                <span>Model: <strong>{MODEL_META[selected_key]['label']}</strong></span>
+                <span>Pra-pemrosesan: <strong>{preproc_text}</strong></span>
+                <span>Ambang Palsu: <strong class="mono">{palsu_threshold * 100:.0f}%</strong> (garis kuning)</span>
+                <span>Jarak dari ambang: <strong class="mono">{margin_pct:.2f} poin %</strong></span>
             </div>
         </div>
         """
     )
 
-    # Visual Inspection Workbench: clear side-by-side comparison of Original vs Grad-CAM
+    # UNIFIED VISUAL INSPECTION STAGE (specimen shown once, never duplicated)
     st.html(
-        '<div class="section-head"><span class="section-num">03</span>'
-        '<h2 class="section-title">Meja Inspeksi Visual & Grad-CAM</h2></div>'
+        '<div class="sec-head"><h2 class="sec-title">Inspeksi Visual & Area Fokus Grad-CAM</h2>'
+        '<span class="sec-note">Perbandingan citra spesimen dan peta aktivasi konvolusi terakhir</span></div>'
     )
 
     view_mode = st.radio(
-        "Mode tampilan inspeksi",
-        options=["Perbandingan Citra Asli & Grad-CAM", "Analisis Histogram Luminance & CLAHE"],
+        "Mode inspeksi visual",
+        options=["Citra Spesimen & Grad-CAM", "Analisis CLAHE & Histogram Luminance"],
         horizontal=True,
+        label_visibility="collapsed",
         key="inspection_view_mode",
     )
 
-    if view_mode == "Perbandingan Citra Asli & Grad-CAM":
-        cmp_col1, cmp_col2 = st.columns(2, gap="large")
-        with cmp_col1:
+    if view_mode == "Citra Spesimen & Grad-CAM":
+        col_left, col_right = st.columns(2, gap="large")
+        with col_left:
             st.html(
-                '<div class="compare-card-head">'
-                '<span class="compare-card-title">Citra Asli (Input)</span>'
-                '<span class="compare-card-badge">CITRA ASLI</span>'
-                '</div>'
+                f'<div class="frame-label"><span>Citra Spesimen (Input)</span>'
+                f'<span class="frame-tag">{pil_img.size[0]} x {pil_img.size[1]} px</span></div>'
             )
             st.image(pil_img.convert("RGB"), width="stretch")
-            st.caption(f"Resolusi asli {pil_img.size[0]} x {pil_img.size[1]} piksel sebelum diubah ukurannya ke {IMG_SIZE}x{IMG_SIZE}.")
+            st.caption(f"Sumber: {source_caption}")
 
-        with cmp_col2:
+        with col_right:
             if show_gradcam and gradcam_overlay is not None:
                 st.html(
-                    f'<div class="compare-card-head">'
-                    f'<span class="compare-card-title">Hasil Overlay Grad-CAM</span>'
-                    f'<span class="compare-card-badge">GRAD-CAM (alpha {cam_alpha:.2f})</span>'
-                    f'</div>'
+                    f'<div class="frame-label"><span>Overlay Grad-CAM</span>'
+                    f'<span class="frame-tag">alpha {cam_alpha:.2f}</span></div>'
                 )
                 st.image(gradcam_overlay, width="stretch")
                 st.caption(
-                    "Area merah hingga kuning menunjukkan bagian citra dengan kontribusi aktivasi tertinggi terhadap putusan model."
+                    "Area merah dan kuning menunjukkan bagian gambar dengan kontribusi aktivasi tertinggi terhadap putusan model."
                 )
             else:
                 st.html(
-                    f'<div class="compare-card-head">'
-                    f'<span class="compare-card-title">Input ke Jaringan CNN ({IMG_SIZE}x{IMG_SIZE})</span>'
-                    f'<span class="compare-card-badge">PRA-PEMROSESAN</span>'
-                    f'</div>'
+                    f'<div class="frame-label"><span>Input Jaringan CNN</span>'
+                    f'<span class="frame-tag">{IMG_SIZE} x {IMG_SIZE} px</span></div>'
                 )
                 st.image(processed_rgb, width="stretch")
-                st.caption(
-                    f"Hasil pra-pemrosesan {preproc_text}. Aktifkan Grad-CAM di sidebar untuk menampilkan peta aktivasi."
-                )
+                st.caption(f"Citra setelah pra-pemrosesan {preproc_text}. Aktifkan Grad-CAM di sidebar untuk melihat peta fokus.")
 
         if show_gradcam and gradcam_overlay is not None:
-            with st.expander(f"Lihat Tahap Pra-pemrosesan Input CNN ({IMG_SIZE}x{IMG_SIZE}, {preproc_text})", expanded=False):
-                prep_c1, prep_c2 = st.columns([1.0, 1.35], gap="large")
-                with prep_c1:
-                    st.image(processed_rgb, caption=f"Tensor input {IMG_SIZE}x{IMG_SIZE} ({preproc_text})", width="stretch")
-                with prep_c2:
+            with st.expander(f"Lihat citra masukan CNN ({IMG_SIZE}x{IMG_SIZE}, {preproc_text})", expanded=False):
+                pc1, pc2 = st.columns([0.9, 1.4], gap="large")
+                with pc1:
+                    st.image(processed_rgb, width="stretch")
+                with pc2:
                     st.markdown(
-                        f"**Tahap Pra-pemrosesan Aktif:** {preproc_text}\n\n"
-                        f"Citra asli diubah ukurannya menjadi **{IMG_SIZE} x {IMG_SIZE} piksel** dan dinormalisasi "
-                        "menggunakan statistik ImageNet sebelum masuk ke lapisan konvolusi model."
+                        f"**Pra-pemrosesan aktif:** {preproc_text}\n\n"
+                        f"Citra dinormalisasi orientasinya (EXIF), diubah ukurannya menjadi **{IMG_SIZE} x {IMG_SIZE} piksel** "
+                        "menggunakan filter LANCZOS, lalu dinormalisasi dengan statistik ImageNet sebelum masuk ke CNN."
                     )
     else:
-        c_left, c_right = st.columns(2, gap="large")
         fig_hist, rgb_clahe_vis = make_luminance_histogram_fig(pil_img, clip_limit=2.0, tile_size=8)
-        with c_left:
-            st.html(
-                '<div class="compare-card-head">'
-                '<span class="compare-card-title">Citra RGB Asli</span>'
-                '<span class="compare-card-badge">SEBELUM</span>'
-                '</div>'
-            )
+        col_left, col_right = st.columns(2, gap="large")
+        with col_left:
+            st.html('<div class="frame-label"><span>Citra RGB Asli</span><span class="frame-tag">Sebelum</span></div>')
             st.image(pil_img.convert("RGB"), width="stretch")
-        with c_right:
-            st.html(
-                '<div class="compare-card-head">'
-                '<span class="compare-card-title">Pratinjau CLAHE (clip=2.0, tile=8x8)</span>'
-                '<span class="compare-card-badge">SESUDAH</span>'
-                '</div>'
-            )
+        with col_right:
+            st.html('<div class="frame-label"><span>Hasil CLAHE (LAB-L)</span><span class="frame-tag">clip=2.0, tile=8x8</span></div>')
             st.image(rgb_clahe_vis, width="stretch")
         st.pyplot(fig_hist, width="stretch")
         plt.close(fig_hist)
-        st.caption(
-            "CLAHE meratakan distribusi kanal Luminance (L) secara lokal tanpa menggeser rona warna pada kanal a dan b."
-        )
+        st.caption("CLAHE meratakan distribusi kanal Luminance (L) secara lokal tanpa menggeser rona warna pada kanal a dan b.")
 
-    # Action bar: Export inspection report, download Grad-CAM, and run 4-model cross-check
+    # Compact inline telemetry strip for active image
+    stats = compute_image_stats(pil_img)
+    gt_cell = ground_truth if ground_truth else "Tidak berlabel (Unggahan)"
     st.html(
-        '<div class="section-head"><span class="section-num">04</span>'
-        '<h2 class="section-title">Ekspor Bukti & Uji Konsensus 4 Model</h2></div>'
+        f"""
+        <div class="telemetry-strip">
+            <div class="telemetry-cell">
+                <div class="telemetry-k">Resolusi Asli</div>
+                <div class="telemetry-v">{stats['width']} x {stats['height']} px</div>
+            </div>
+            <div class="telemetry-cell">
+                <div class="telemetry-k">Luminance (L)</div>
+                <div class="telemetry-v">{stats['mean_l']} / 255</div>
+            </div>
+            <div class="telemetry-cell">
+                <div class="telemetry-k">Kontras (SD-L)</div>
+                <div class="telemetry-v">{stats['std_l']}</div>
+            </div>
+            <div class="telemetry-cell">
+                <div class="telemetry-k">Label Aktual</div>
+                <div class="telemetry-v" style="font-family:var(--font-sans);">{gt_cell}</div>
+            </div>
+        </div>
+        """
+    )
+
+    # Action bar & 4-model cross-check
+    st.html(
+        '<div class="sec-head"><h2 class="sec-title">Uji Konsensus 4 Model & Ekspor Laporan</h2>'
+        '<span class="sec-note">Bandingkan prediksi keempat model sekaligus atau simpan bukti uji</span></div>'
     )
 
     report_payload = {
@@ -1775,26 +1692,26 @@ def render_classification_tab(
         "probabilitas_palsu": round(prob_palsu, 6),
     }
 
-    act_col1, act_col2, act_col3 = st.columns([1.15, 1.0, 1.0], gap="medium")
-    with act_col1:
+    a1, a2, a3 = st.columns([1.2, 1.0, 1.0], gap="medium")
+    with a1:
         run_all_clicked = st.button(
-            "Bandingkan Keempat Model pada Citra Ini",
+            "Bandingkan Keempat Model",
             type="primary",
             width="stretch",
             key="btn_compare_all_models",
         )
-    with act_col2:
+    with a2:
         st.download_button(
-            label="Unduh Laporan Inspeksi (JSON)",
+            label="Unduh Laporan (JSON)",
             data=json.dumps(report_payload, indent=2, ensure_ascii=False),
             file_name=f"laporan_inspeksi_{Path(specimen_name).stem}.json",
             mime="application/json",
             width="stretch",
         )
-    with act_col3:
+    with a3:
         if show_gradcam and gradcam_overlay is not None:
             st.download_button(
-                label="Unduh Overlay Grad-CAM (PNG)",
+                label="Unduh Grad-CAM (PNG)",
                 data=pil_to_png_bytes(gradcam_overlay),
                 file_name=f"gradcam_{selected_key}_{Path(specimen_name).stem}.png",
                 mime="image/png",
@@ -1802,7 +1719,7 @@ def render_classification_tab(
             )
         else:
             st.button(
-                "Aktifkan Grad-CAM di Sidebar untuk Unduh",
+                "Aktifkan Grad-CAM untuk Unduh",
                 disabled=True,
                 width="stretch",
                 key="disabled_cam_dl",
@@ -1811,7 +1728,7 @@ def render_classification_tab(
     if run_all_clicked:
         st.session_state["consensus_specimen_id"] = f"{specimen_name}|{palsu_threshold:.2f}"
         rows = []
-        with st.spinner("Menjalankan inferensi serentak pada keempat checkpoint model..."):
+        with st.spinner("Menjalankan inferensi pada keempat model terlatih..."):
             for m_key, m_path in available_models:
                 m_obj, m_ckpt = load_trained_model(str(m_path))
                 m_asli_idx, m_palsu_idx = get_class_indices(m_ckpt)
@@ -1842,24 +1759,20 @@ def render_classification_tab(
         palsu_votes = int((comp_df["Putusan"] == "Palsu").sum())
         asli_votes = int((comp_df["Putusan"] == "Asli").sum())
         if palsu_votes == len(comp_df):
-            consensus_text = f"Konsensus penuh ({palsu_votes}/{len(comp_df)} model mengindikasikan Palsu)"
-            consensus_tag = "tag-crimson"
+            consensus_text = f"Konsensus penuh: {palsu_votes}/{len(comp_df)} model menyatakan Palsu"
+            consensus_cls = "chip-crimson"
         elif asli_votes == len(comp_df):
-            consensus_text = f"Konsensus penuh ({asli_votes}/{len(comp_df)} model menyatakan Asli)"
-            consensus_tag = "tag-emerald"
+            consensus_text = f"Konsensus penuh: {asli_votes}/{len(comp_df)} model menyatakan Asli"
+            consensus_cls = "chip-emerald"
         else:
-            consensus_text = f"Putusan terbelah ({asli_votes} Asli, {palsu_votes} Palsu pada ambang {palsu_threshold:.2f})"
-            consensus_tag = "tag-brass"
+            consensus_text = f"Putusan terbelah: {asli_votes} Asli, {palsu_votes} Palsu"
+            consensus_cls = "chip-brass"
 
         st.html(
-            f"""
-            <div class="surface-panel" style="margin-top:0.85rem;">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
-                    <span class="panel-title" style="margin:0;">Hasil Uji Silang Keempat Model</span>
-                    <span class="tag-functional {consensus_tag}">{consensus_text}</span>
-                </div>
-            </div>
-            """
+            f'<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; '
+            f'gap:0.5rem; margin:1rem 0 0.65rem 0;">'
+            f'<span style="font-weight:700; font-size:0.96rem; color:var(--ink);">Hasil Uji Silang Keempat Model</span>'
+            f'<span class="status-chip {consensus_cls}">{consensus_text}</span></div>'
         )
         cc1, cc2 = st.columns([1.05, 1.0], gap="large")
         with cc1:
@@ -1886,8 +1799,8 @@ def render_evaluation_tab() -> None:
     best_label = MODEL_META.get(best_key, {}).get("label", best_key)
 
     st.html(
-        '<div class="section-head"><span class="section-num">01</span>'
-        '<h2 class="section-title">Ringkasan Model Terbaik & Temuan Eksperimen</h2></div>'
+        '<div class="sec-head first"><h2 class="sec-title">Ringkasan Model Terbaik</h2>'
+        '<span class="sec-note">Hasil evaluasi bebas kebocoran lembar uang (Group-Aware)</span></div>'
     )
 
     if best_row is not None:
@@ -1904,45 +1817,45 @@ def render_evaluation_tab() -> None:
 
         st.html(
             f"""
-            <div class="spotlight-grid">
-                <div class="surface-panel-accent" style="margin-bottom:0;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
-                        <span class="panel-title" style="margin:0;">{best_label}</span>
-                        <span class="tag-functional tag-brass">Peringkat 1 (4-Fold CV)</span>
+            <div class="spotlight-layout">
+                <div class="panel-flat" style="margin-bottom:0; border-left:4px solid var(--emerald);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                        <span class="panel-heading" style="margin:0;">{best_label}</span>
+                        <span class="status-chip chip-brass">Peringkat 1 CV4</span>
                     </div>
-                    <p class="panel-copy">
-                        Konfigurasi dengan performa paling stabil pada evaluasi Group-Aware 4-Fold Cross-Validation
-                        (seluruh 200 citra unik) dan Holdout Test (35 citra).
+                    <p class="panel-text">
+                        Konfigurasi paling konsisten pada 4-Fold Group Cross-Validation (seluruh 200 citra unik)
+                        dan Holdout Test (35 citra tak terlihat).
                     </p>
-                    <div class="kpi-row">
-                        <div class="kpi-tile">
-                            <div class="kpi-label">Accuracy (CV4)</div>
-                            <div class="kpi-num">{best_row['cv4_acc'] * 100:.2f}%</div>
+                    <div class="kpi-strip">
+                        <div class="kpi-cell">
+                            <div class="kpi-k">Accuracy (CV4)</div>
+                            <div class="kpi-v">{best_row['cv4_acc'] * 100:.2f}%</div>
                         </div>
-                        <div class="kpi-tile">
-                            <div class="kpi-label">Macro F1 (CV4)</div>
-                            <div class="kpi-num">{best_row['cv4_f1_macro'] * 100:.2f}%</div>
+                        <div class="kpi-cell">
+                            <div class="kpi-k">Macro F1 (CV4)</div>
+                            <div class="kpi-v">{best_row['cv4_f1_macro'] * 100:.2f}%</div>
                         </div>
-                        <div class="kpi-tile">
-                            <div class="kpi-label">Recall Palsu (CV4)</div>
-                            <div class="kpi-num">{best_row['cv4_recall_palsu'] * 100:.2f}%</div>
+                        <div class="kpi-cell">
+                            <div class="kpi-k">Recall Palsu</div>
+                            <div class="kpi-v">{best_row['cv4_recall_palsu'] * 100:.2f}%</div>
                         </div>
-                        <div class="kpi-tile">
-                            <div class="kpi-label">ROC-AUC (CV4)</div>
-                            <div class="kpi-num">{best_row['cv4_roc_auc']:.4f}</div>
+                        <div class="kpi-cell">
+                            <div class="kpi-k">ROC-AUC</div>
+                            <div class="kpi-v">{best_row['cv4_roc_auc']:.4f}</div>
                         </div>
                     </div>
                 </div>
-                <div class="surface-panel" style="margin-bottom:0;">
-                    <div class="panel-title">Catatan Analitis RGB vs CLAHE</div>
-                    <p class="panel-copy" style="margin-bottom:0.6rem;">
-                        Transfer learning MobileNetV2 jauh lebih stabil dibanding Custom CNN pada dataset berukuran kecil
-                        (CV4 Macro F1: <strong>{mn_rgb_f1}</strong> pada RGB dan <strong>{mn_clahe_f1}</strong> pada CLAHE,
-                        dibanding Custom CNN sebesar <strong>{cnn_rgb_f1}</strong> RGB dan <strong>{cnn_clahe_f1}</strong> CLAHE).
+                <div class="panel-flat" style="margin-bottom:0;">
+                    <div class="panel-heading">Temuan Perbandingan RGB vs CLAHE</div>
+                    <p class="panel-text" style="margin-bottom:0.6rem;">
+                        Pada 4-Fold Group CV, MobileNetV2 meraih Macro F1 <strong>{mn_rgb_f1}</strong> (RGB)
+                        dan <strong>{mn_clahe_f1}</strong> (CLAHE), sementara Custom CNN meraih
+                        <strong>{cnn_rgb_f1}</strong> (RGB) dan <strong>{cnn_clahe_f1}</strong> (CLAHE).
                     </p>
-                    <p class="panel-copy">
-                        Penguatan augmentasi orientasi, keseimbangan warna, dan pencahayaan pada pipeline pelatihan membantu
-                        menjaga sensitivitas deteksi uang palsu tanpa bergantung pada bias warna kamera.
+                    <p class="panel-text">
+                        Augmentasi orientasi, keseimbangan warna, dan bobot kelas minoritas pada pipeline training
+                        menjaga sensitivitas deteksi uang palsu tanpa bergantung pada bias pencahayaan kamera.
                     </p>
                 </div>
             </div>
@@ -1950,14 +1863,15 @@ def render_evaluation_tab() -> None:
         )
 
     st.html(
-        '<div class="section-head"><span class="section-num">02</span>'
-        '<h2 class="section-title">Perbandingan Metrik Interaktif</h2></div>'
+        '<div class="sec-head"><h2 class="sec-title">Perbandingan Metrik Keempat Model</h2>'
+        '<span class="sec-note">Pilih cakupan pengujian CV4 atau Holdout</span></div>'
     )
 
     metric_scope = st.radio(
-        "Cakupan evaluasi yang ditampilkan",
+        "Cakupan evaluasi",
         options=["4-Fold Group CV (200 citra unik)", "Holdout Test (35 citra)"],
         horizontal=True,
+        label_visibility="collapsed",
         key="eval_scope_radio",
     )
     split_code = "cv4" if metric_scope.startswith("4-Fold") else "holdout"
@@ -1991,21 +1905,21 @@ def render_evaluation_tab() -> None:
     existing_cols = [c for c in cols_show if c in summary_df.columns]
     styled_df = summary_df[existing_cols].rename(columns=rename_map)
     st.dataframe(styled_df, hide_index=True, width="stretch")
-    st.caption("Nilai desimal pada kolom metrik berada pada skala 0 hingga 1 (sumber: results/experiment_summary.csv).")
+    st.caption("Skala metrik pada tabel berada pada rentang 0 hingga 1 (sumber: results/experiment_summary.csv).")
 
     st.html(
-        '<div class="section-head"><span class="section-num">03</span>'
-        '<h2 class="section-title">Eksplorator Kurva Pelatihan (Per Epoch)</h2></div>'
+        '<div class="sec-head"><h2 class="sec-title">Kurva Pelatihan per Epoch</h2>'
+        '<span class="sec-note">Pantau konvergensi loss dan Macro F1 validasi</span></div>'
     )
 
     selected_curve_keys = st.multiselect(
-        "Pilih satu atau beberapa model untuk membandingkan dinamika training dan validasi",
+        "Pilih model yang ditampilkan pada kurva",
         options=list(MODEL_META.keys()),
-        default=["mobilenet_v2_rgb", "custom_cnn_rgb"],
+        default=["mobilenet_v2_rgb", "custom_cnn_clahe"],
         format_func=lambda k: MODEL_META[k]["label"],
     )
     if not selected_curve_keys:
-        st.info("Pilih minimal satu konfigurasi model di atas untuk menampilkan kurva loss dan akurasi per epoch.")
+        st.info("Pilih minimal satu konfigurasi model untuk menampilkan kurva training dan validasi.")
     else:
         fig_curve = make_learning_curve_fig(selected_curve_keys)
         if fig_curve is not None:
@@ -2015,20 +1929,20 @@ def render_evaluation_tab() -> None:
             st.warning("Berkas riwayat pelatihan (history_*.json) tidak ditemukan di folder results/.")
 
     st.html(
-        '<div class="section-head"><span class="section-num">04</span>'
-        '<h2 class="section-title">Galeri Artefak Evaluasi Resmi</h2></div>'
+        '<div class="sec-head"><h2 class="sec-title">Galeri Confusion Matrix & Grad-CAM</h2>'
+        '<span class="sec-note">Artefak evaluasi resmi dari folder results/</span></div>'
     )
 
     gallery_items = [
-        ("eval_cm_cv4.png", "Confusion Matrix 4-Fold Group CV (Seluruh 200 Citra Unik)"),
+        ("eval_cm_cv4.png", "Confusion Matrix 4-Fold Group CV (200 Citra Unik)"),
         ("eval_cm_holdout.png", "Confusion Matrix Holdout Test (30 Asli, 5 Palsu)"),
-        ("eval_model_comparison.png", "Grafik Ringkas Perbandingan Model (4-Fold Group CV)"),
+        ("eval_model_comparison.png", "Perbandingan Performa 4 Konfigurasi Model (CV4)"),
         ("eval_gradcam_samples.png", "Sampel Visualisasi Grad-CAM pada Data Holdout Test"),
     ]
-    g_col1, g_col2 = st.columns(2, gap="large")
+    g1, g2 = st.columns(2, gap="large")
     for idx, (filename, caption) in enumerate(gallery_items):
         img_path = RESULTS_DIR / filename
-        target_col = g_col1 if idx % 2 == 0 else g_col2
+        target_col = g1 if idx % 2 == 0 else g2
         with target_col:
             if img_path.exists():
                 st.image(str(img_path), caption=caption, width="stretch")
@@ -2046,8 +1960,8 @@ def render_dataset_tab() -> None:
         return
 
     st.html(
-        '<div class="section-head"><span class="section-num">01</span>'
-        '<h2 class="section-title">Audit Integritas & Deduplikasi MD5</h2></div>'
+        '<div class="sec-head first"><h2 class="sec-title">Audit Integritas & Deduplikasi MD5</h2>'
+        '<span class="sec-note">Pembersihan duplikat identik sebelum pemodelan</span></div>'
     )
 
     asli_clean = audit["class_counts_clean"].get("Asli", 0)
@@ -2056,26 +1970,26 @@ def render_dataset_tab() -> None:
 
     st.html(
         f"""
-        <div class="audit-flow">
-            <div class="audit-step">
-                <div class="audit-step-k">Berkas Mentah Awal</div>
-                <div class="audit-step-v">{audit['raw_total']}</div>
-                <div class="audit-step-note">Terdiri dari 180 Asli dan 180 Palsu sebelum pemeriksaan hash.</div>
+        <div class="audit-ledger">
+            <div class="audit-cell">
+                <div class="audit-k">Berkas Mentah Awal</div>
+                <div class="audit-v">{audit['raw_total']}</div>
+                <div class="audit-note">180 berkas Asli dan 180 berkas Palsu sebelum audit hash.</div>
             </div>
-            <div class="audit-step">
-                <div class="audit-step-k">Duplikat Identik (MD5)</div>
-                <div class="audit-step-v" style="color:var(--crimson);">-{audit['duplicate_total']}</div>
-                <div class="audit-step-note">Seluruh duplikat ditemukan pada folder 100 P (80) dan 50 P (80).</div>
+            <div class="audit-cell">
+                <div class="audit-k">Duplikat Identik (MD5)</div>
+                <div class="audit-v" style="color:var(--crimson);">-{audit['duplicate_total']}</div>
+                <div class="audit-note">80 duplikat pada folder 100 P dan 80 pada folder 50 P.</div>
             </div>
-            <div class="audit-step-highlight">
-                <div class="audit-step-k" style="color:var(--emerald);">Dataset Bersih Unik</div>
-                <div class="audit-step-v" style="color:var(--emerald);">{audit['clean_total']}</div>
-                <div class="audit-step-note">{asli_clean} citra Asli dan {palsu_clean} citra Palsu (0 berkas korup).</div>
+            <div class="audit-cell highlight">
+                <div class="audit-k" style="color:var(--emerald);">Dataset Bersih Unik</div>
+                <div class="audit-v" style="color:var(--emerald);">{audit['clean_total']}</div>
+                <div class="audit-note">{asli_clean} Asli dan {palsu_clean} Palsu (0 berkas korup).</div>
             </div>
-            <div class="audit-step">
-                <div class="audit-step-k">Resolusi Median Citra</div>
-                <div class="audit-step-v">{med_w} x {med_h}</div>
-                <div class="audit-step-note">Seluruh 200 citra berformat RGB sebelum resize ke {IMG_SIZE}x{IMG_SIZE} px.</div>
+            <div class="audit-cell">
+                <div class="audit-k">Resolusi Median</div>
+                <div class="audit-v">{med_w} x {med_h}</div>
+                <div class="audit-note">Format RGB sebelum diubah ke {IMG_SIZE}x{IMG_SIZE} piksel.</div>
             </div>
         </div>
         """
@@ -2098,13 +2012,14 @@ def render_dataset_tab() -> None:
 
     if splits is not None:
         st.html(
-            '<div class="section-head"><span class="section-num">02</span>'
-            '<h2 class="section-title">Pembagian Data Group-Aware (Bebas Kebocoran Lembar)</h2></div>'
+            '<div class="sec-head"><h2 class="sec-title">Pembagian Data Group-Aware</h2>'
+            '<span class="sec-note">Setiap lembar uang (5 foto) dipisahkan penuh antar partisi</span></div>'
         )
         split_view = st.radio(
-            "Pilih skema pembagian data",
+            "Skema pembagian data",
             options=["Holdout Split (Train / Val / Test)", "4-Fold Group Cross-Validation"],
             horizontal=True,
+            label_visibility="collapsed",
             key="split_view_radio",
         )
         if split_view.startswith("Holdout"):
@@ -2134,74 +2049,60 @@ def render_dataset_tab() -> None:
                     }
                 )
             st.dataframe(pd.DataFrame(cv_rows), hide_index=True, width="stretch")
-        st.caption(
-            "Setiap lembar uang (5 foto per lembar) ditempatkan sepenuhnya dalam satu partisi agar citra dari lembar yang sama tidak bocor antara train dan test."
-        )
 
-    # Interactive CLAHE Sandbox
     st.html(
-        '<div class="section-head"><span class="section-num">03</span>'
-        '<h2 class="section-title">Eksplorator Parameter CLAHE Secara Langsung</h2></div>'
+        '<div class="sec-head"><h2 class="sec-title">Simulasi Parameter CLAHE</h2>'
+        '<span class="sec-note">Amati pengaruh Clip Limit dan Grid Tile pada kontras tanda air</span></div>'
     )
 
     if df_splits is not None and not df_splits.empty:
         test_only = df_splits[df_splits["split"] == "test"].reset_index(drop=True)
-        c_ctrl1, c_ctrl2, c_ctrl3 = st.columns([1.4, 1.0, 1.0])
-        with c_ctrl1:
+        c1, c2, c3 = st.columns([1.5, 1.0, 0.9], gap="medium")
+        with c1:
             lab_idx = st.selectbox(
-                "Pilih citra sampel untuk simulasi CLAHE",
+                "Pilih citra sampel",
                 options=list(range(len(test_only))),
                 format_func=lambda i: f"{test_only.iloc[i]['clean_filename']} ({test_only.iloc[i]['class_name']}, {test_only.iloc[i]['denomination']})",
                 key="clahe_lab_sample",
             )
-        with c_ctrl2:
+        with c2:
             clip_val = st.slider("Clip Limit CLAHE", min_value=1.0, max_value=6.0, value=2.0, step=0.5, key="clahe_clip_slider")
-        with c_ctrl3:
-            tile_val = st.selectbox("Ukuran Grid Tile", options=[4, 8, 16], index=1, format_func=lambda t: f"{t} x {t}", key="clahe_tile_select")
+        with c3:
+            tile_val = st.selectbox("Grid Tile", options=[4, 8, 16], index=1, format_func=lambda t: f"{t} x {t}", key="clahe_tile_select")
 
         sample_p = resolve_clean_image_path(test_only.iloc[lab_idx])
         if sample_p.exists():
             with Image.open(sample_p) as sim_img:
-                sim_rgb = sim_img.convert("RGB")
+                sim_rgb = ImageOps.exif_transpose(sim_img).convert("RGB")
                 fig_sim, sim_clahe = make_luminance_histogram_fig(sim_rgb, clip_limit=clip_val, tile_size=tile_val)
-                s_col1, s_col2 = st.columns(2, gap="large")
-                with s_col1:
-                    st.html(
-                        '<div class="compare-card-head">'
-                        '<span class="compare-card-title">Citra Asli (RGB)</span>'
-                        '<span class="compare-card-badge">ASLI</span>'
-                        '</div>'
-                    )
+                s1, s2 = st.columns(2, gap="large")
+                with s1:
+                    st.html('<div class="frame-label"><span>Citra RGB Asli</span><span class="frame-tag">Sebelum</span></div>')
                     st.image(sim_rgb, width="stretch")
-                with s_col2:
+                with s2:
                     st.html(
-                        f'<div class="compare-card-head">'
-                        f'<span class="compare-card-title">Hasil CLAHE (clip={clip_val:.1f}, tile={tile_val}x{tile_val})</span>'
-                        f'<span class="compare-card-badge">CLAHE</span>'
-                        f'</div>'
+                        f'<div class="frame-label"><span>Hasil CLAHE</span>'
+                        f'<span class="frame-tag">clip={clip_val:.1f}, tile={tile_val}x{tile_val}</span></div>'
                     )
                     st.image(sim_clahe, width="stretch")
                 st.pyplot(fig_sim, width="stretch")
                 plt.close(fig_sim)
-            st.caption(
-                "Catatan: model CLAHE terlatih menggunakan parameter baku clipLimit=2.0 dan tileGridSize=8x8. "
-                "Panel ini disediakan agar pengguna dapat mengamati sensitivitas tekstur tanda air terhadap parameter CLAHE."
-            )
+            st.caption("Model CLAHE terlatih menggunakan parameter baku clipLimit=2.0 dan tileGridSize=8x8 pada resolusi 224x224.")
 
     st.html(
-        '<div class="section-head"><span class="section-num">04</span>'
-        '<h2 class="section-title">Galeri Visualisasi Eksplorasi Data (EDA)</h2></div>'
+        '<div class="sec-head"><h2 class="sec-title">Galeri Eksplorasi Data (EDA)</h2>'
+        '<span class="sec-note">Visualisasi distribusi dataset Money2</span></div>'
     )
     eda_images = [
         ("eda_duplicate_audit.png", "Distribusi File Unik vs Duplikat MD5 per Folder"),
         ("eda_sample_grid.png", "Sampel Citra Area Watermark per Kategori"),
-        ("eda_clahe_comparison.png", "Perbandingan Citra RGB Standar vs CLAHE pada Kanal Luminance (LAB)"),
+        ("eda_clahe_comparison.png", "Perbandingan RGB Standar vs CLAHE pada Kanal L (LAB)"),
         ("eda_split_distribution.png", "Distribusi Group-Aware Split (Train, Validation, Test)"),
     ]
-    d_col1, d_col2 = st.columns(2, gap="large")
+    d1, d2 = st.columns(2, gap="large")
     for idx, (filename, caption) in enumerate(eda_images):
         img_path = RESULTS_DIR / filename
-        target_col = d_col1 if idx % 2 == 0 else d_col2
+        target_col = d1 if idx % 2 == 0 else d2
         with target_col:
             if img_path.exists():
                 st.image(str(img_path), caption=caption, width="stretch")
@@ -2209,62 +2110,64 @@ def render_dataset_tab() -> None:
 
 def render_methodology_tab() -> None:
     st.html(
-        '<div class="section-head"><span class="section-num">01</span>'
-        '<h2 class="section-title">Arsitektur Model & Alur Pengolahan Citra</h2></div>'
+        '<div class="sec-head first"><h2 class="sec-title">Arsitektur, Pra-pemrosesan, dan Batasan Sistem</h2>'
+        '<span class="sec-note">Ringkasan teknis untuk dokumentasi dan presentasi</span></div>'
     )
 
-    m_col1, m_col2 = st.columns([1.15, 1.0], gap="large")
-    with m_col1:
+    m1, m2 = st.columns([1.2, 1.0], gap="large")
+    with m1:
         st.html(
             f"""
-            <div class="surface-panel-accent">
-                <div class="panel-title">Dua Arsitektur Pembanding</div>
-                <p class="panel-copy" style="margin-bottom:0.75rem;">
+            <div class="panel-flat" style="border-left:4px solid var(--emerald);">
+                <div class="panel-heading">Dua Arsitektur Pembanding</div>
+                <p class="panel-text" style="margin-bottom:0.7rem;">
                     <strong>1. CustomWatermarkCNN (405.474 parameter):</strong> Empat blok konvolusi (32, 64, 128, 256 kanal)
-                    dengan BatchNorm, ReLU, MaxPooling 2x2, Global Average Pooling, dan classifier berlapis Dropout (0,4 dan 0,3)
+                    dengan BatchNorm, ReLU, MaxPooling 2x2, Global Average Pooling, dan Dropout (0,4 dan 0,3)
                     untuk menekan overfitting pada dataset berukuran kecil.
                 </p>
-                <p class="panel-copy" style="margin-bottom:0.75rem;">
-                    <strong>2. MobileNetV2 Transfer Learning (2.226.434 parameter):</strong> Bobot pretrained ImageNet dengan
-                    fine-tuning pada 4 blok konvolusi terakhir dan kepala klasifikasi biner (Dropout 0,3 + Linear 2 kelas).
+                <p class="panel-text" style="margin-bottom:0.7rem;">
+                    <strong>2. MobileNetV2 Transfer Learning (2.226.434 parameter):</strong> Bobot pretrained ImageNet
+                    dengan fine-tuning pada 5 blok konvolusi terakhir memakai differential learning rate dan
+                    kepala klasifikasi biner (Dropout 0,4 + Linear 2 kelas).
                 </p>
-                <p class="panel-copy">
-                    <strong>Alur Pra-pemrosesan:</strong> Konversi RGB, opsional CLAHE pada kanal L ruang warna LAB
-                    (clipLimit=2,0, tile=8x8), resize ke {IMG_SIZE}x{IMG_SIZE} piksel, serta normalisasi rata-rata dan standar deviasi ImageNet.
+                <p class="panel-text">
+                    <strong>Alur Pra-pemrosesan Identik:</strong> Koreksi orientasi EXIF, konversi RGB, resize LANCZOS ke
+                    {IMG_SIZE}x{IMG_SIZE} piksel, opsional CLAHE pada kanal L ruang warna LAB (clipLimit=2,0, tile=8x8),
+                    serta normalisasi statistik ImageNet.
                 </p>
             </div>
             """
         )
         st.html(
             """
-            <div class="surface-panel">
-                <div class="panel-title">Interpretabilitas dengan Grad-CAM</div>
-                <p class="panel-copy">
-                    Gradient-weighted Class Activation Mapping (Grad-CAM) membaca gradien kelas prediksi terhadap feature map
-                    lapisan konvolusi terakhir (<code>block4[2]</code> pada Custom CNN dan <code>features[-1]</code> pada MobileNetV2)
-                    untuk memverifikasi apakah model benar-benar berfokus pada area tanda air pahlawan dan bukan latar belakang.
+            <div class="panel-flat">
+                <div class="panel-heading">Interpretabilitas Grad-CAM</div>
+                <p class="panel-text">
+                    Grad-CAM membaca gradien kelas prediksi terhadap peta aktivasi lapisan konvolusi terakhir
+                    (<code>block4[2]</code> pada Custom CNN dan <code>features[-1]</code> pada MobileNetV2) untuk
+                    memverifikasi bahwa keputusan model bertumpu pada pola tanda air, bukan latar belakang.
                 </p>
             </div>
             """
         )
-    with m_col2:
+    with m2:
         st.html(
             """
-            <div class="surface-panel" style="border-top:3px solid var(--crimson);">
-                <div class="panel-title">Ruang Lingkup & Keterbatasan Sistem</div>
-                <p class="panel-copy" style="margin-bottom:0.7rem;">
-                    Model dilatih secara spesifik pada citra close-up area tanda air (watermark) uang kertas Rupiah pecahan
+            <div class="panel-flat" style="border-left:4px solid var(--crimson);">
+                <div class="panel-heading">Ruang Lingkup & Keterbatasan</div>
+                <p class="panel-text" style="margin-bottom:0.7rem;">
+                    Model dilatih pada foto close-up area tanda air (watermark) uang kertas Rupiah pecahan
                     Rp 50.000 dan Rp 100.000 dalam kondisi diterawang dari dataset Money2.
                 </p>
-                <p class="panel-copy" style="margin-bottom:0.7rem;">
-                    Setelah deduplikasi MD5, jumlah citra palsu unik berjumlah 20 foto yang berasal dari 4 lembar uang palsu.
-                    Karena variasi pencahayaan dan jenis cetakan palsu terbatas pada dataset tersebut, generalisasi ke pecahan lain
-                    atau kondisi foto penuh tanpa penerawangan belum teruji.
+                <p class="panel-text" style="margin-bottom:0.7rem;">
+                    Setelah deduplikasi MD5, dataset memiliki 20 citra palsu unik yang berasal dari 4 lembar uang palsu
+                    (rasio 9:1 terhadap 180 citra Asli). Generalisasi ke pecahan lain atau foto satu lembar utuh tanpa
+                    penerawangan berada di luar cakupan pelatihan.
                 </p>
-                <p class="panel-copy">
-                    <strong>Catatan Verifikasi Resmi:</strong> Aplikasi ini merupakan perangkat eksperimen mata kuliah
-                    Pengolahan Citra Digital dan tidak menggantikan standar pemeriksaan keaslian Bank Indonesia melalui metode
-                    3D (Dilihat, Diraba, Diterawang) serta pengujian lampu UV dan detektor tinta magnetik.
+                <p class="panel-text">
+                    <strong>Catatan Verifikasi Resmi:</strong> Aplikasi ini adalah purwarupa eksperimen Pengolahan Citra Digital
+                    dan tidak menggantikan pemeriksaan resmi Bank Indonesia melalui metode 3D (Dilihat, Diraba, Diterawang)
+                    serta pemeriksaan lampu UV dan tinta magnetik.
                 </p>
             </div>
             """
@@ -2293,21 +2196,16 @@ def main() -> None:
     with st.sidebar:
         st.html(
             """
-            <div class="sidebar-brand">
-                <div class="sidebar-brand-accent"></div>
-                <div class="sidebar-brand-title">Konsol Inspeksi CNN</div>
-                <div class="sidebar-brand-sub">
-                    Kontrol model, ambang prediksi, dan visualisasi Grad-CAM.
-                </div>
+            <div class="sb-head">
+                <div class="sb-title">Konsol Inspeksi CNN</div>
+                <p class="sb-sub">Pilih model, kalibrasi ambang deteksi, dan atur peta fokus Grad-CAM.</p>
             </div>
             """
         )
 
-        st.html(
-            f'<div class="sidebar-section-head first">{SVG_ICONS["model"]}<span>Pengaturan Model</span></div>'
-        )
+        st.html('<div class="sb-group-label first">Model Klasifikasi</div>')
         selected_key = st.selectbox(
-            "Pilih model terlatih",
+            "Model terlatih",
             options=keys,
             index=default_idx,
             format_func=lambda k: (
@@ -2320,82 +2218,78 @@ def main() -> None:
             params_fmt = f"{int(sel_row['total_params']):,}".replace(",", ".")
             st.html(
                 f"""
-                <div class="sidebar-kpi-strip">
-                    <div class="sidebar-kpi-box">
-                        <div class="sidebar-kpi-label">Macro F1 (CV4)</div>
-                        <div class="sidebar-kpi-val">{sel_row['cv4_f1_macro']*100:.1f}%</div>
+                <div class="sb-metrics">
+                    <div class="sb-metric-cell">
+                        <div class="sb-metric-k">Macro F1 (CV4)</div>
+                        <div class="sb-metric-v">{sel_row['cv4_f1_macro'] * 100:.1f}%</div>
                     </div>
-                    <div class="sidebar-kpi-box">
-                        <div class="sidebar-kpi-label">Recall Palsu</div>
-                        <div class="sidebar-kpi-val">{sel_row['cv4_recall_palsu']*100:.1f}%</div>
+                    <div class="sb-metric-cell">
+                        <div class="sb-metric-k">Recall Palsu</div>
+                        <div class="sb-metric-v">{sel_row['cv4_recall_palsu'] * 100:.1f}%</div>
                     </div>
                 </div>
                 """
             )
-            with st.expander("Spesifikasi Lengkap Model", expanded=False):
+            with st.expander("Spesifikasi Model", expanded=False):
                 st.html(
                     f"""
-                    <div class="sidebar-detail-list">
-                        <div class="sidebar-detail-row">
-                            <span class="sidebar-detail-k">Arsitektur</span>
-                            <span class="sidebar-detail-v">{MODEL_META[selected_key]['arch_label']}</span>
+                    <div class="sb-spec-list">
+                        <div class="sb-spec-row">
+                            <span class="sb-spec-k">Arsitektur</span>
+                            <span class="sb-spec-v">{MODEL_META[selected_key]['arch_label']}</span>
                         </div>
-                        <div class="sidebar-detail-row">
-                            <span class="sidebar-detail-k">Akurasi CV4</span>
-                            <span class="sidebar-detail-v">{sel_row['cv4_acc']*100:.1f}%</span>
+                        <div class="sb-spec-row">
+                            <span class="sb-spec-k">Akurasi CV4</span>
+                            <span class="sb-spec-v">{sel_row['cv4_acc'] * 100:.1f}%</span>
                         </div>
-                        <div class="sidebar-detail-row">
-                            <span class="sidebar-detail-k">Parameter</span>
-                            <span class="sidebar-detail-v">{params_fmt}</span>
+                        <div class="sb-spec-row">
+                            <span class="sb-spec-k">Parameter</span>
+                            <span class="sb-spec-v">{params_fmt}</span>
                         </div>
                     </div>
                     """
                 )
 
-        st.html(
-            f'<div class="sidebar-section-head">{SVG_ICONS["calibration"]}<span>Kalibrasi & Grad-CAM</span></div>'
-        )
+        st.html('<div class="sb-group-label">Kalibrasi & Grad-CAM</div>')
         palsu_threshold = st.slider(
             "Ambang batas klasifikasi Palsu",
             min_value=0.10,
             max_value=0.90,
             value=0.50,
             step=0.05,
-            help="Citra dinyatakan Palsu apabila probabilitas kelas Palsu mencapai atau melebihi nilai ambang ini.",
+            help="Citra dinyatakan Palsu apabila probabilitas Palsu mencapai atau melebihi nilai ambang ini.",
         )
         show_gradcam = st.checkbox("Tampilkan overlay Grad-CAM", value=True)
         cam_alpha = st.slider(
-            "Transparansi peta Grad-CAM (alpha)",
+            "Opasitas heatmap Grad-CAM",
             min_value=0.15,
             max_value=0.75,
             value=0.42,
             step=0.03,
             disabled=not show_gradcam,
-            help="Mengatur intensitas warna heatmap di atas citra watermark.",
+            help="Mengatur ketebalan warna peta fokus di atas citra tanda air.",
         )
 
-        st.html(
-            f'<div class="sidebar-section-head">{SVG_ICONS["guide"]}<span>Panduan Pengambilan Citra</span></div>'
-        )
+        st.html('<div class="sb-group-label">Panduan Pengambilan Foto</div>')
         with st.expander("Tips Foto Area Watermark", expanded=False):
             st.html(
                 """
-                <p class="sidebar-guide-copy">
-                    Gunakan foto close-up area tanda air (watermark) pecahan Rp 50.000 atau Rp 100.000
-                    yang diterawang terhadap sumber cahaya merata. Hindari pantulan lampu langsung di atas kertas.
+                <p class="sb-guide">
+                    Ambil foto close-up khusus area tanda air (watermark) pecahan Rp 50.000 atau Rp 100.000
+                    saat diterawang terhadap sumber cahaya merata. Hindari pantulan lampu langsung di atas kertas.
                 </p>
                 """
             )
 
-    render_masthead(selected_key, default_key, palsu_threshold, audit, summary_df)
+    render_header(selected_key, palsu_threshold, audit, summary_df)
 
     selected_path = dict(available)[selected_key]
 
     tab_inspect, tab_eval, tab_data, tab_method = st.tabs(
         [
-            "Meja Inspeksi Citra",
-            "Evaluasi & Komparasi Model",
-            "Audit Dataset & Lab CLAHE",
+            "Uji Keaslian",
+            "Evaluasi Model",
+            "Audit Dataset & CLAHE",
             "Metodologi & Batasan",
         ]
     )
