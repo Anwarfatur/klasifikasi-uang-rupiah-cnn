@@ -1,0 +1,20 @@
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Local caches & OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pretrained download cache (only needed for retraining, not for web deployment)
+models/pretrained_cache/
+
+# Heavy Office documents not needed by the web app
+documentation/*.docx
+documentation/*.pptx

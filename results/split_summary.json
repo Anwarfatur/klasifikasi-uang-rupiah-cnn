@@ -1,0 +1,66 @@
+{
+  "holdout_splits": {
+    "train": {
+      "total": 130,
+      "Asli": 120,
+      "Palsu": 10,
+      "num_groups": 26,
+      "palsu_groups": [
+        "100P_2",
+        "50P_3"
+      ]
+    },
+    "val": {
+      "total": 35,
+      "Asli": 30,
+      "Palsu": 5,
+      "num_groups": 7,
+      "palsu_groups": [
+        "100P_3"
+      ]
+    },
+    "test": {
+      "total": 35,
+      "Asli": 30,
+      "Palsu": 5,
+      "num_groups": 7,
+      "palsu_groups": [
+        "50P_1"
+      ]
+    }
+  },
+  "cv_folds": {
+    "fold_0": {
+      "total": 55,
+      "Asli": 50,
+      "Palsu": 5,
+      "palsu_groups": [
+        "100P_2"
+      ]
+    },
+    "fold_1": {
+      "total": 55,
+      "Asli": 50,
+      "Palsu": 5,
+      "palsu_groups": [
+        "100P_3"
+      ]
+    },
+    "fold_2": {
+      "total": 45,
+      "Asli": 40,
+      "Palsu": 5,
+      "palsu_groups": [
+        "50P_1"
+      ]
+    },
+    "fold_3": {
+      "total": 45,
+      "Asli": 40,
+      "Palsu": 5,
+      "palsu_groups": [
+        "50P_3"
+      ]
+    }
+  }
+}

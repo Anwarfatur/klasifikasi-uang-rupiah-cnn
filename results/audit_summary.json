@@ -1,0 +1,115 @@
+{
+  "raw_total": 360,
+  "clean_total": 200,
+  "duplicate_total": 160,
+  "corrupt_total": 0,
+  "class_counts_raw": {
+    "Asli": 180,
+    "Palsu": 180
+  },
+  "class_counts_clean": {
+    "Asli": 180,
+    "Palsu": 20
+  },
+  "resolution_min": [
+    981,
+    986
+  ],
+  "resolution_max": [
+    2754,
+    3867
+  ],
+  "resolution_median": [
+    1632,
+    1539
+  ],
+  "modes": {
+    "RGB": 200
+  },
+  "folders": {
+    "100": {
+      "class_name": "Asli",
+      "denomination": "Rp 100.000",
+      "raw_count": 90,
+      "unique_count": 90,
+      "duplicate_count": 0,
+      "corrupt_count": 0,
+      "unique_groups": [
+        "100_1",
+        "100_10",
+        "100_11",
+        "100_12",
+        "100_13",
+        "100_14",
+        "100_15",
+        "100_16",
+        "100_17",
+        "100_18",
+        "100_2",
+        "100_3",
+        "100_4",
+        "100_5",
+        "100_6",
+        "100_7",
+        "100_8",
+        "100_9"
+      ],
+      "num_groups": 18
+    },
+    "100 P": {
+      "class_name": "Palsu",
+      "denomination": "Rp 100.000",
+      "raw_count": 90,
+      "unique_count": 10,
+      "duplicate_count": 80,
+      "corrupt_count": 0,
+      "unique_groups": [
+        "100P_2",
+        "100P_3"
+      ],
+      "num_groups": 2
+    },
+    "50": {
+      "class_name": "Asli",
+      "denomination": "Rp 50.000",
+      "raw_count": 90,
+      "unique_count": 90,
+      "duplicate_count": 0,
+      "corrupt_count": 0,
+      "unique_groups": [
+        "50_1",
+        "50_10",
+        "50_12",
+        "50_13",
+        "50_14",
+        "50_15",
+        "50_16",
+        "50_17",
+        "50_18",
+        "50_19",
+        "50_2",
+        "50_20",
+        "50_3",
+        "50_5",
+        "50_6",
+        "50_7",
+        "50_8",
+        "50_9"
+      ],
+      "num_groups": 18
+    },
+    "50 P": {
+      "class_name": "Palsu",
+      "denomination": "Rp 50.000",
+      "raw_count": 90,
+      "unique_count": 10,
+      "duplicate_count": 80,
+      "corrupt_count": 0,
+      "unique_groups": [
+        "50P_1",
+        "50P_3"
+      ],
+      "num_groups": 2
+    }
+  }
+}

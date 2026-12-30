@@ -1,0 +1,5 @@
+model,arch,use_clahe,total_params,best_epoch,train_time_sec,val_acc,val_f1_macro,test_acc,test_precision_macro,test_recall_macro,test_f1_macro,test_recall_palsu,test_roc_auc,cv4_acc,cv4_precision_macro,cv4_recall_macro,cv4_f1_macro,cv4_precision_palsu,cv4_recall_palsu,cv4_f1_palsu,cv4_roc_auc
+Custom CNN (RGB),custom_cnn,False,405474,13,219.95,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.975,0.9,0.9861,0.9374,0.8,1.0,0.8889,0.9764
+Custom CNN (CLAHE),custom_cnn,True,405474,5,93.68,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.985,0.9918,0.925,0.9553,1.0,0.85,0.9189,1.0
+MobileNetV2 (RGB),mobilenet_v2,False,2226434,2,37.3,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+MobileNetV2 (CLAHE),mobilenet_v2,True,2226434,3,44.33,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.975,0.9,0.9861,0.9374,0.8,1.0,0.8889,0.9969
